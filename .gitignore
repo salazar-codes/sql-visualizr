@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+
+# Build y caché
+dist/
+dist-ssr/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Variables de entorno (nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Editores y sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Paquetes de sincronización / temporales
+*.tar.gz
+*.zip
+tmp/

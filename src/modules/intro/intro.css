@@ -1,0 +1,100 @@
+
+/* ---- Ruta de conceptos: pasos numerados unidos por una línea ---------------- */
+.concepts {
+  list-style: none; margin: 0 0 22px; padding: 4px 0 0;
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.concept-step { position: relative; display: grid; justify-items: center; }
+/* tramo de línea hacia el siguiente paso */
+.concept-step:not(:last-child)::after {
+  content: ''; position: absolute; z-index: 0; top: 21px; left: calc(50% + 24px); right: calc(-50% + 24px); height: 2px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 8px, transparent 8px 14px);
+}
+.concept-step.is-visited:not(:last-child)::after { background: rgb(var(--neon-rgb) / 0.7); }
+.concept-chip {
+  position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; cursor: pointer;
+  padding: 0 4px; border: 0; background: none; color: var(--text-muted);
+  font: italic 400 1rem/1.05 var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; text-align: center;
+}
+.concept-chip__n {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  font: 700 0.95rem var(--font-mono); font-style: normal;
+  background: var(--bg); border: 2px solid var(--line-strong); color: var(--text-muted);
+  transition: all 0.25s var(--ease-out);
+}
+.concept-chip:hover { color: var(--text); }
+.concept-chip:hover .concept-chip__n { border-color: rgb(var(--neon-rgb) / 0.6); }
+.is-visited .concept-chip__n { border-color: var(--neon); color: var(--neon); }
+.concept-chip[aria-selected='true'] { color: #fff; }
+.concept-chip[aria-selected='true'] .concept-chip__n {
+  background: var(--neon); border-color: var(--neon); color: #fff; box-shadow: var(--glow-neon); transform: scale(1.08);
+}
+
+/* ---- Tarjeta del concepto ------------------------------------------------- */
+.concept-card { padding: 24px 26px; margin-bottom: 36px; }
+.concept-card__step { font: 600 0.75rem var(--font-mono); color: var(--neon); letter-spacing: 0.08em; text-transform: uppercase; }
+.concept-card__title { display: flex; align-items: center; gap: 10px; font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 6px 0 12px; }
+.concept-card__title .icon { color: var(--neon); }
+.concept-card p { font-size: 1.05rem; margin-bottom: 10px; max-width: 80ch; }
+.concept-card__more { color: var(--text-muted); font-size: 0.98rem !important; }
+.concept-card code { color: var(--neon); font-size: 0.92em; }
+
+/* bloque de código para probar: etiqueta «SQL» neutra (no parece botón) */
+.try {
+  position: relative; display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+  margin: 22px 0 4px; padding: 20px 18px 16px; border-radius: 10px;
+  border: 1px solid var(--line-strong); background: rgb(var(--ink-rgb) / 0.45);
+}
+.try__label {
+  position: absolute; top: -10px; left: 14px; padding: 1px 8px; border-radius: 3px;
+  font: 700 0.7rem var(--font-mono); letter-spacing: 0.12em; color: var(--text-muted);
+  background: var(--bg); border: 1px solid var(--line-strong);
+}
+.try__code {
+  margin: 0; flex: 1 1 280px; padding: 12px 14px; border-radius: 8px; font-size: 0.9rem; white-space: pre-wrap;
+  background: rgb(var(--ink-rgb) / 0.75); border: 1px solid var(--line);
+}
+.try__btn { flex: none; }
+.concept-card__nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.concept-card__nav .btn[disabled] { opacity: 0.35; pointer-events: none; }
+
+.intro__see { margin-bottom: 16px; }
+.intro__see h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 4px; }
+
+.schema { position: relative; display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: start; }
+.schema-table__name { display: flex; align-items: center; gap: 8px; font-size: 1rem; margin-bottom: 10px; }
+.schema-table__name code { color: var(--sand-100); }
+.schema-table .table-wrap { max-height: 560px; transition: box-shadow 0.3s; }
+.schema-table.is-table .table-wrap { box-shadow: 0 0 0 2px var(--neon), var(--glow-neon); }
+.col-type { display: block; margin-top: 2px; font: 500 0.62rem var(--font-mono); color: var(--text-faint); letter-spacing: 0.06em; }
+[data-concept='tipo'] .col-type { color: var(--amber); font-weight: 700; }
+[data-concept='tipo'] th { background: rgb(var(--amber-rgb) / 0.1); }
+
+.intro tbody tr { cursor: default; }
+.intro [data-role='child'] tbody tr { cursor: pointer; }
+.intro tr.is-selected { background: rgb(var(--neon-rgb) / 0.14) !important; box-shadow: inset 3px 0 0 var(--neon); }
+.intro tr.is-target { background: rgb(var(--amber-rgb) / 0.16) !important; box-shadow: inset 3px 0 0 var(--amber); }
+.intro tr.is-orphan { opacity: 0.55; }
+.intro tr.is-orphan td:first-child::before { content: '∅ '; color: var(--rose); }
+.intro .is-col { background: rgb(var(--neon-rgb) / 0.09); }
+.intro th.is-col { color: var(--neon); }
+
+@media (max-width: 999px) {
+  .schema { grid-template-columns: 1fr; gap: 28px; }
+}
+/* En móvil la ruta se vuelve un carril horizontal que se desliza (el paso activo se centra solo) */
+@media (max-width: 720px) {
+  .concepts {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding: 6px var(--gutter) 4px;
+  }
+  .concepts::-webkit-scrollbar { display: none; }
+  .concept-step { flex: 0 0 92px; scroll-snap-align: center; }
+  .concept-chip { font-size: 0.85rem; }
+  .concept-chip__n { width: 40px; height: 40px; }
+  .concept-step:not(:last-child)::after { top: 19px; left: calc(50% + 22px); right: calc(-50% + 22px); }
+  .concept-card { padding: 20px 16px; }
+  .try__btn { width: 100%; }
+  .concept-card__nav .btn { flex: 1; }
+}
+.schema > * { min-width: 0; }

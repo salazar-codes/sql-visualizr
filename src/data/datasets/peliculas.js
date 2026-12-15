@@ -1,0 +1,73 @@
+/** Set de datos: películas y sus directores. Cifras aproximadas, con fines didácticos. */
+const rows = (cols, data) => data.map((r) => Object.fromEntries(cols.map((c, i) => [c, r[i]])));
+
+export default {
+  id: 'peliculas',
+  name: 'Películas',
+  icon: 'film',
+  accent: '#ff6a3d',
+  tagline: 'Clásicos, animación y ciencia ficción',
+  description: 'Películas famosas con su año, género, duración y calificación, y la tabla de sus directores.',
+  tables: [
+    {
+      name: 'directores',
+      description: 'Personas que dirigieron las películas.',
+      labelColumn: 'nombre',
+      columns: [
+        { name: 'id', type: 'INTEGER', pk: true },
+        { name: 'nombre', type: 'TEXT', notNull: true },
+        { name: 'pais', type: 'TEXT' },
+        { name: 'nacimiento', type: 'INTEGER' },
+      ],
+      rows: rows(['id', 'nombre', 'pais', 'nacimiento'], [
+        [1, 'Hayao Miyazaki', 'Japón', 1941],
+        [2, 'Christopher Nolan', 'Reino Unido', 1970],
+        [3, 'Greta Gerwig', 'Estados Unidos', 1983],
+        [4, 'Guillermo del Toro', 'México', 1964],
+        [5, 'Bong Joon-ho', 'Corea del Sur', 1969],
+        [6, 'Alfonso Cuarón', 'México', 1961],
+        [7, 'Denis Villeneuve', 'Canadá', 1967],
+        [8, 'Sofia Coppola', 'Estados Unidos', 1971],
+      ]),
+    },
+    {
+      name: 'peliculas',
+      description: 'Cada fila es una película. director_id apunta a directores.id.',
+      labelColumn: 'titulo',
+      columns: [
+        { name: 'id', type: 'INTEGER', pk: true },
+        { name: 'titulo', type: 'TEXT', notNull: true },
+        { name: 'anio', type: 'INTEGER' },
+        { name: 'genero', type: 'TEXT' },
+        { name: 'duracion_min', type: 'INTEGER' },
+        { name: 'calificacion', type: 'REAL' },
+        { name: 'director_id', type: 'INTEGER', fk: { table: 'directores', column: 'id' } },
+      ],
+      rows: rows(['id', 'titulo', 'anio', 'genero', 'duracion_min', 'calificacion', 'director_id'], [
+        [1, 'El viaje de Chihiro', 2001, 'Animación', 125, 8.6, 1],
+        [2, 'Mi vecino Totoro', 1988, 'Animación', 86, 8.1, 1],
+        [3, 'El origen', 2010, 'Ciencia ficción', 148, 8.8, 2],
+        [4, 'Interestelar', 2014, 'Ciencia ficción', 169, 8.7, 2],
+        [5, 'Oppenheimer', 2023, 'Drama', 180, 8.3, 2],
+        [6, 'Barbie', 2023, 'Comedia', 114, 6.8, 3],
+        [7, 'Lady Bird', 2017, 'Drama', 94, 7.4, 3],
+        [8, 'El laberinto del fauno', 2006, 'Fantasía', 118, 8.2, 4],
+        [9, 'La forma del agua', 2017, 'Fantasía', 123, 7.3, 4],
+        [10, 'Parásitos', 2019, 'Drama', 132, 8.5, 5],
+        [11, 'Roma', 2018, 'Drama', 135, 7.7, 6],
+        [12, 'Gravedad', 2013, 'Ciencia ficción', 91, 7.7, 6],
+        [13, 'Dune', 2021, 'Ciencia ficción', 155, 8.0, 7],
+        [14, 'La princesa Mononoke', 1997, 'Animación', 134, 8.3, 1],
+        [15, 'Coco', 2017, 'Animación', 105, 8.4, null],
+        [16, 'Shrek', 2001, 'Comedia', 90, 7.9, null],
+      ]),
+    },
+  ],
+  examples: {
+    select: 'SELECT titulo, anio, calificacion\nFROM peliculas;',
+    where: "SELECT titulo, genero, calificacion\nFROM peliculas\nWHERE calificacion >= 8.3;",
+    orderBy: 'SELECT titulo, duracion_min\nFROM peliculas\nORDER BY duracion_min DESC\nLIMIT 5;',
+    groupBy: 'SELECT genero, COUNT(*) AS total, ROUND(AVG(calificacion), 2) AS promedio\nFROM peliculas\nGROUP BY genero\nORDER BY total DESC;',
+    join: { left: 'peliculas', right: 'directores', on: ['director_id', 'id'] },
+  },
+};

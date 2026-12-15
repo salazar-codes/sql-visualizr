@@ -1,0 +1,11 @@
+/** Retos del set Canciones. */
+export default [
+  { id: 'c1', level: 'Básico', concept: 'SELECT', title: 'Playlist', prompt: 'Muestra el título y el género de todas las canciones.', solution: 'SELECT titulo, genero FROM canciones;', hints: ['Solo necesitas SELECT y FROM.'] },
+  { id: 'c2', level: 'Básico', concept: 'WHERE', title: 'Solo rock', prompt: 'El título de las canciones de Rock.', solution: "SELECT titulo FROM canciones WHERE genero = 'Rock';", hints: ["WHERE genero = 'Rock'"] },
+  { id: 'c3', level: 'Básico', concept: 'ORDER BY · LIMIT', title: 'Top 3', prompt: 'Título y reproducciones de las 3 canciones más escuchadas, de mayor a menor.', solution: 'SELECT titulo, reproducciones FROM canciones ORDER BY reproducciones DESC LIMIT 3;', hints: ['ORDER BY reproducciones DESC', 'LIMIT 3'] },
+  { id: 'c4', level: 'Intermedio', concept: 'WHERE · LIKE', title: 'Empieza con D', prompt: 'El título de las canciones que empiezan con la letra D.', solution: "SELECT titulo FROM canciones WHERE titulo LIKE 'D%';", hints: ['LIKE busca patrones.', "% significa «lo que sea»: 'D%'"] },
+  { id: 'c5', level: 'Intermedio', concept: 'GROUP BY', title: 'Reproducciones por género', prompt: 'Cada género con la suma de sus reproducciones.', solution: 'SELECT genero, SUM(reproducciones) FROM canciones GROUP BY genero;', hints: ['GROUP BY genero', 'SUM(reproducciones)'] },
+  { id: 'c6', level: 'Intermedio', concept: 'IN', title: 'De estos años', prompt: 'Título y año de las canciones de 1975, 1986 o 2014.', solution: 'SELECT titulo, anio FROM canciones WHERE anio IN (1975, 1986, 2014);', hints: ['IN compara con una lista de valores: IN (…, …, …)'] },
+  { id: 'c7', level: 'Avanzado', concept: 'JOIN', title: 'Canción y artista', prompt: 'Cada canción con el nombre de su artista (solo las que tienen artista).', solution: 'SELECT c.titulo, a.nombre FROM canciones c JOIN artistas a ON c.artista_id = a.id;', hints: ['JOIN artistas a ON c.artista_id = a.id'] },
+  { id: 'c8', level: 'Avanzado', concept: 'LEFT JOIN', title: 'Artistas en silencio', prompt: 'El nombre de los artistas que no tienen canciones en la tabla.', solution: 'SELECT a.nombre FROM artistas a LEFT JOIN canciones c ON c.artista_id = a.id WHERE c.id IS NULL;', hints: ['LEFT JOIN desde artistas.', 'Los que no tienen pareja tienen c.id en NULL.'] },
+];
