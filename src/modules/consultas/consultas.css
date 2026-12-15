@@ -3,16 +3,6 @@
 .lab__right { padding: 18px; min-height: 360px; display: grid; gap: 14px; align-content: start; }
 .lab__right.is-empty .stage__controls { display: none; }
 
-.schema-hint { padding: 0; }
-.schema-hint summary { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 14px 16px; font-weight: 600; font-size: 0.92rem; list-style: none; }
-.schema-hint summary::-webkit-details-marker { display: none; }
-.schema-hint__body { display: grid; gap: 10px; padding: 0 16px 16px; }
-.schema-hint__table { display: inline-block; margin-right: 6px; color: var(--sand-100); font-weight: 700; }
-.schema-hint__col {
-  cursor: pointer; margin: 3px 4px 0 0; padding: 3px 8px; border-radius: 7px; border: 1px solid var(--line);
-  background: rgb(var(--sand-rgb) / 0.04); font: 500 0.75rem var(--font-mono); color: var(--text-muted);
-}
-.schema-hint__col:hover { color: var(--neon); border-color: rgb(var(--neon-rgb) / 0.5); }
 
 /* pasos (orden de ejecución) */
 .stepper { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -26,7 +16,7 @@
 .stepper__step.is-done { color: var(--text-muted); }
 .stepper__step.is-done span { background: color-mix(in srgb, var(--c) 30%, transparent); color: var(--text); }
 .stepper__step.is-current {
-  color: var(--forest-900); background: var(--c); border-color: var(--c);
+  color: var(--on-accent); background: var(--c); border-color: var(--c);
   box-shadow: 0 0 18px -2px var(--c);
 }
 .stepper__step.is-current span { background: rgb(0 0 0 / 0.15); }

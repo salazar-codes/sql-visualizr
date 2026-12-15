@@ -9,61 +9,34 @@ import { formatCell } from '../../ui/components/dataTable.js';
 import { createConnectorLayer } from '../../ui/effects/connectors.js';
 import { relationsOf } from '../../core/dataset/schema.js';
 import { highlightSql } from '../../ui/sqlHighlight.js';
+import { t, tx } from '../../i18n/index.js';
 
-const TYPE_TEXT = { INTEGER: 'número entero', REAL: 'número decimal', TEXT: 'texto' };
+const META = [
+  { id: 'tabla', icon: 'table', sql: (v) => `SELECT * FROM ${v.parent};` },
+  { id: 'fila', icon: 'layers', sql: (v) => `SELECT * FROM ${v.child} WHERE id = ${v.sampleId};` },
+  { id: 'columna', icon: 'sort', sql: (v) => `SELECT ${v.labelCol}, ${v.numCol} FROM ${v.child};` },
+  { id: 'tipo', icon: 'bulb', sql: (v) => `SELECT ${v.labelCol}, typeof(${v.numCol}) AS ${t('intro.typeAlias')} FROM ${v.child};` },
+  { id: 'pk', icon: 'target', sql: (v) => `SELECT id, ${v.labelCol} FROM ${v.child};` },
+  { id: 'fk', icon: 'arrow', sql: (v) => `SELECT ${v.labelCol}, ${v.fk} FROM ${v.child};` },
+  { id: 'relacion', icon: 'join', sql: (v) => `SELECT c.${v.labelCol}, p.${v.parentLabel}\nFROM ${v.child} c\nJOIN ${v.parent} p ON c.${v.fk} = p.${v.parentKey};` },
+];
 
-function concepts(ds, child, parent, rel, sample) {
-  const fk = rel.from.column;
-  const label = sample?.[child.labelColumn];
+/** Une la estructura (META) con los textos del idioma actual y los nombres reales del set. */
+function concepts(child, parent, rel, sample) {
   const numCol = child.columns.find((c) => c.type !== 'TEXT' && !c.pk && !c.fk)?.name ?? child.columns[1].name;
-  return [
-    {
-      id: 'tabla', name: 'Tabla', icon: 'table',
-      text: `Una <b>tabla</b> guarda un solo tipo de cosa. Este set tiene dos: <code>${child.name}</code> (${child.rows.length} filas) y <code>${parent.name}</code> (${parent.rows.length} filas). Se parece a una hoja de cálculo, pero con reglas estrictas.`,
-      more: `Piénsalo como un cajón con etiqueta: en <code>${parent.name}</code> solo hay ${parent.name}, nunca otra cosa. Separar los datos en tablas evita repetir información: los datos de cada fila de <code>${parent.name}</code> se escriben una sola vez y las demás tablas solo los señalan.`,
-      sql: `SELECT * FROM ${parent.name};`,
-    },
-    {
-      id: 'fila', name: 'Fila', icon: 'layers',
-      text: `Cada <b>fila</b> (o registro) es UNA cosa concreta. La fila resaltada es «${escapeHtml(label)}». Toca otra fila para cambiarla.`,
-      more: 'Todas las filas de una tabla tienen la misma forma (las mismas columnas), pero distintos valores. Cuando una consulta «filtra», lo que hace es quedarse con algunas filas y descartar otras.',
-      sql: `SELECT * FROM ${child.name} WHERE id = ${sample?.id ?? 1};`,
-    },
-    {
-      id: 'columna', name: 'Columna', icon: 'sort',
-      text: `Cada <b>columna</b> (o campo) es un dato que tienen todas las filas. Por ejemplo, <code>${numCol}</code>: cada fila tiene su propio valor.`,
-      more: 'Si la fila es «una cosa», la columna es «una pregunta» que le haces a todas: ¿cuál es tu nombre?, ¿cuánto mides? Con SELECT eliges qué columnas quieres ver.',
-      sql: `SELECT ${child.labelColumn}, ${numCol} FROM ${child.name};`,
-      column: numCol,
-    },
-    {
-      id: 'tipo', name: 'Tipo de dato', icon: 'bulb',
-      text: `Cada columna tiene un <b>tipo</b>: ${[...new Set(child.columns.map((c) => c.type))].map((t) => `<code>${t}</code> (${TYPE_TEXT[t] ?? t})`).join(', ')}. <code>NULL</code> no es un tipo: significa «aquí no hay dato».`,
-      more: 'El tipo decide qué puedes hacer con el dato: con números puedes sumar, promediar o comparar con &gt; y &lt;; con texto puedes buscar palabras. Por eso no se mezclan tipos en una columna.',
-      sql: `SELECT ${child.labelColumn}, typeof(${numCol}) AS tipo FROM ${child.name};`,
-    },
-    {
-      id: 'pk', name: 'Llave primaria', icon: 'target',
-      text: `La <b>llave primaria</b> (PK) identifica cada fila y nunca se repite. Aquí es <code>id</code> en ambas tablas: no hay dos ${child.name} con el mismo id.`,
-      more: 'Es como el número de documento de una persona: dos personas pueden llamarse igual, pero su número es único. Gracias a la PK siempre puedes señalar UNA fila exacta.',
-      sql: `SELECT id, ${child.labelColumn} FROM ${child.name};`,
-    },
-    {
-      id: 'fk', name: 'Llave foránea', icon: 'arrow',
-      text: `La <b>llave foránea</b> (FK) es una columna que apunta a la PK de otra tabla: <code>${child.name}.${fk}</code> → <code>${parent.name}.${rel.to.column}</code>. Toca una fila para ver a quién apunta.`,
-      more: `En vez de copiar todos los datos de ${parent.name} dentro de cada fila, se guarda solo su número (id). Es como escribir «ver página 12» en lugar de copiar la página entera.`,
-      sql: `SELECT ${child.labelColumn}, ${fk} FROM ${child.name};`,
-    },
-    {
-      id: 'relacion', name: 'Relación', icon: 'join',
-      text: `Gracias a las llaves, las tablas se <b>relacionan</b>: una fila de <code>${parent.name}</code> puede tener muchas filas en <code>${child.name}</code> (relación «uno a muchos»). Si la FK es <code>NULL</code>, la fila no apunta a nadie.`,
-      more: 'Las líneas muestran cada conexión. Para juntar las dos tablas en un solo resultado se usa JOIN, que tiene su propio módulo más adelante.',
-      sql: `SELECT c.${child.labelColumn}, p.${parent.labelColumn}\nFROM ${child.name} c\nJOIN ${parent.name} p ON c.${fk} = p.${rel.to.column};`,
-    },
-  ];
+  const v = {
+    child: child.name, parent: parent.name, childRows: child.rows.length, parentRows: parent.rows.length,
+    label: escapeHtml(sample?.[child.labelColumn]), numCol, fk: rel.from.column, parentKey: rel.to.column,
+    labelCol: child.labelColumn, parentLabel: parent.labelColumn, sampleId: sample?.id ?? 1,
+    types: [...new Set(child.columns.map((c) => c.type))].map((ty) => `<code>${ty}</code> (${t(`common.types.${ty}`)})`).join(', '),
+  };
+  return META.map((m) => {
+    const k = `intro.concepts.${m.id}`;
+    return { ...m, name: t(`${k}.name`), text: t(`${k}.text`, v), more: t(`${k}.more`, v), highlight: t(`${k}.highlight`), sql: m.sql(v), column: m.id === 'columna' ? numCol : undefined };
+  });
 }
 
-export function mount(el, { store, getDataset, navigate }) {
+export function mount(el, { store, getDataset, navigate, progress }) {
   let conceptId = 'tabla';
   const visited = new Set(['tabla']);
   let selectedId = null;
@@ -72,44 +45,36 @@ export function mount(el, { store, getDataset, navigate }) {
   const render = () => {
     // Re-render completo: guardamos el scroll de la página y de cada tabla para que nada "salte"
     const pageY = scrollY;
-    const wraps = [...el.querySelectorAll('.schema-table')].map((t) => {
-      const w = t.querySelector('.table-wrap');
-      return [t.dataset.role, w.scrollLeft, w.scrollTop];
+    const wraps = [...el.querySelectorAll('.schema-table')].map((tbl) => {
+      const w = tbl.querySelector('.table-wrap');
+      return [tbl.dataset.role, w.scrollLeft, w.scrollTop];
     });
     const ds = getDataset(store.get().datasetId);
     const rel = relationsOf(ds)[0];
-    const child = ds.tables.find((t) => t.name === rel.from.table);
-    const parent = ds.tables.find((t) => t.name === rel.to.table);
+    const child = ds.tables.find((tb) => tb.name === rel.from.table);
+    const parent = ds.tables.find((tb) => tb.name === rel.to.table);
     if (selectedId === null || !child.rows.some((r) => r.id === selectedId)) selectedId = child.rows.find((r) => r[rel.from.column] !== null)?.id;
     const sample = child.rows.find((r) => r.id === selectedId);
-    const list = concepts(ds, child, parent, rel, sample);
+    const list = concepts(child, parent, rel, sample);
     const concept = list.find((c) => c.id === conceptId) ?? list[0];
     const idx = list.indexOf(concept);
     visited.add(concept.id);
-    const HIGHLIGHT = {
-      tabla: 'Cada recuadro es una tabla.',
-      fila: 'La fila resaltada es un solo registro. Toca otra para cambiarla.',
-      columna: 'La columna resaltada tiene un valor en cada fila.',
-      tipo: 'Debajo del nombre de cada columna está su tipo.',
-      pk: 'La columna id (PK) de cada tabla está resaltada.',
-      fk: 'La línea va de la FK de la fila elegida a la fila que señala en la otra tabla.',
-      relacion: 'Cada línea es una conexión. Las filas apagadas no tienen pareja.',
-    };
+    progress?.mark('intro', concept.id);
 
     // Orden de lectura: PK, FK y luego el resto, para que la llave foránea siempre se vea
-    const ordered = (t) => [...t.columns.filter((c) => c.pk), ...t.columns.filter((c) => c.fk && !c.pk), ...t.columns.filter((c) => !c.pk && !c.fk)];
-    const table = (t, role) => `
+    const ordered = (tb) => [...tb.columns.filter((c) => c.pk), ...tb.columns.filter((c) => c.fk && !c.pk), ...tb.columns.filter((c) => !c.pk && !c.fk)];
+    const table = (tb, role) => `
       <div class="schema-table" data-role="${role}">
-        <h3 class="schema-table__name">${icon('table', { size: 16 })}<code>${t.name}</code><span class="muted small">${t.rows.length} filas</span></h3>
+        <h3 class="schema-table__name">${icon('table', { size: 16 })}<code>${tb.name}</code><span class="muted small">${t('intro.rows', { n: tb.rows.length })}</span></h3>
         <div class="table-wrap">
           <table class="data-table">
-            <thead><tr>${ordered(t)
+            <thead><tr>${ordered(tb)
               .map((c) => `<th data-col="${c.name}" class="${c.pk ? 'is-pk' : ''} ${c.fk ? 'is-fk' : ''}">
                   ${c.name}${c.pk ? '<i class="key key--pk">PK</i>' : ''}${c.fk ? '<i class="key key--fk">FK</i>' : ''}
                   <span class="col-type">${c.type}</span></th>`)
               .join('')}</tr></thead>
-            <tbody>${t.rows
-              .map((r) => `<tr data-id="${r.id}" ${role === 'child' ? 'tabindex="0"' : ''}>${ordered(t).map((c) => `<td data-col="${c.name}">${formatCell(r[c.name])}</td>`).join('')}</tr>`)
+            <tbody>${tb.rows
+              .map((r) => `<tr data-id="${r.id}" ${role === 'child' ? 'tabindex="0"' : ''}>${ordered(tb).map((c) => `<td data-col="${c.name}">${formatCell(r[c.name])}</td>`).join('')}</tr>`)
               .join('')}</tbody>
           </table>
         </div>
@@ -118,12 +83,12 @@ export function mount(el, { store, getDataset, navigate }) {
     el.innerHTML = `
       <section class="page intro" data-concept="${concept.id}">
         <header class="page-head">
-          <span class="eyebrow">Módulo 1</span>
-          <h1>¿Qué es una base de datos relacional?</h1>
-          <p class="lead">Una base de datos relacional guarda la información en <b>tablas</b> que se conectan entre sí mediante <b>llaves</b>. Toca cada concepto y míralo sobre los datos reales de «${escapeHtml(ds.name)}».</p>
+          <span class="eyebrow">${t('intro.eyebrow')}</span>
+          <h1>${t('intro.title')}</h1>
+          <p class="lead">${t('intro.lead', { name: escapeHtml(tx(ds.name)) })}</p>
         </header>
 
-        <ol class="concepts" role="tablist" aria-label="Ruta de conceptos">
+        <ol class="concepts" role="tablist" aria-label="${t('intro.pathLabel')}">
           ${list.map((c, i) => `<li class="concept-step${visited.has(c.id) ? ' is-visited' : ''}" style="--i:${i}">
             <button type="button" role="tab" class="concept-chip" data-concept="${c.id}" aria-selected="${c.id === concept.id}">
               <span class="concept-chip__n">${visited.has(c.id) && c.id !== concept.id ? icon('check', { size: 14 }) : i + 1}</span>
@@ -132,24 +97,24 @@ export function mount(el, { store, getDataset, navigate }) {
         </ol>
 
         <div class="concept-card glass" role="tabpanel">
-          <span class="concept-card__step">Paso ${idx + 1} de ${list.length}</span>
+          <span class="concept-card__step">${t('intro.step', { n: idx + 1, total: list.length })}</span>
           <h2 class="concept-card__title">${icon(concept.icon, { size: 22 })}${concept.name}</h2>
           <p>${concept.text}</p>
           <p class="concept-card__more">${concept.more}</p>
           <div class="try">
             <span class="try__label">SQL</span>
             <pre class="try__code">${highlightSql(concept.sql)}</pre>
-            <button type="button" class="btn btn--primary btn--sm try__btn" data-try>Abrir en Consultas ${icon('arrow', { size: 16 })}</button>
+            <button type="button" class="btn btn--primary btn--sm try__btn" data-try>${t('common.actions.tryInQueries')} ${icon('arrow', { size: 16 })}</button>
           </div>
           <div class="concept-card__nav">
-            <button type="button" class="btn btn--ghost btn--sm" data-step="-1" ${idx === 0 ? 'disabled' : ''}><span class="flip">${icon('arrow', { size: 16 })}</span> Anterior</button>
-            <button type="button" class="btn btn--ghost btn--sm" data-step="1" ${idx === list.length - 1 ? 'disabled' : ''}>Siguiente: ${list[idx + 1]?.name ?? ''} ${icon('arrow', { size: 16 })}</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-step="-1" ${idx === 0 ? 'disabled' : ''}><span class="flip">${icon('arrow', { size: 16 })}</span> ${t('intro.prev')}</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-step="1" ${idx === list.length - 1 ? 'disabled' : ''}>${t('intro.next', { name: list[idx + 1]?.name ?? '' })} ${icon('arrow', { size: 16 })}</button>
           </div>
         </div>
 
         <header class="intro__see">
-          <h2>Así se ve</h2>
-          <p class="muted">${HIGHLIGHT[concept.id]}</p>
+          <h2>${t('intro.see')}</h2>
+          <p class="muted">${concept.highlight}</p>
         </header>
 
         <div class="schema">

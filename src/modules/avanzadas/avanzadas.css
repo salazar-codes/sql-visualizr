@@ -1,0 +1,5 @@
+/* Consultas avanzadas: explicación a la izquierda, editor y pasos del resultado a la derecha. */
+.adv__out { display: grid; gap: 18px; }
+.adv-step { display: grid; gap: 10px; }
+.adv-step__title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 0.95rem; }
+.adv-step__title span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--neon); color: #fff; font: 700 0.75rem var(--font-mono); }

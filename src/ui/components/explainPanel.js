@@ -7,6 +7,7 @@ import { explainQuery } from '../../core/sql/explainer.js';
 import { highlightSql } from '../sqlHighlight.js';
 import { createConnectorLayer } from '../effects/connectors.js';
 import { SPRAY } from '../palette.js';
+import { t } from '../../i18n/index.js';
 
 export const CLAUSE_COLORS = {
   SELECT: SPRAY.fuchsia, FROM: SPRAY.chalk, JOIN: SPRAY.lime, ON: SPRAY.bubblegum, WHERE: SPRAY.orange, 'GROUP BY': SPRAY.violet,
@@ -23,7 +24,7 @@ export function createExplainPanel() {
     const items = explainQuery(sql);
     if (!items.length) {
       queryEl.innerHTML = '';
-      cardsEl.innerHTML = '<li class="muted">Escribe una consulta para ver qué hace cada parte.</li>';
+      cardsEl.innerHTML = `<li class="muted">${t('common.explain.empty')}</li>`;
       layer.draw([]);
       return;
     }

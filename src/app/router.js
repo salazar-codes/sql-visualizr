@@ -1,3 +1,5 @@
+import { t } from '../i18n/index.js';
+
 /**
  * Router por hash (#/ruta). Funciona en GitHub Pages sin configurar el servidor.
  * Cada ruta apunta a un módulo del registro; su vista se carga bajo demanda.
@@ -11,7 +13,7 @@ export function createRouter({ modules, outlet, context, onChange }) {
     return modules.find((m) => m.route === path) ?? modules.find((m) => m.route === '/');
   };
 
-  async function render() {
+  async function render({ keepScroll = false } = {}) {
     const token = ++navToken;
     const mod = parse();
     onChange?.(mod);
@@ -33,12 +35,12 @@ export function createRouter({ modules, outlet, context, onChange }) {
         current = { module: mod, cleanup };
       } catch (err) {
         console.error(err);
-        outlet.innerHTML = '<div class="page"><p class="error-box">No se pudo cargar esta sección. Recarga la página.</p></div>';
+        outlet.innerHTML = `<div class="page"><p class="error-box">${t('common.app.loadError')}</p></div>`;
       } finally {
         outlet.removeAttribute('aria-busy');
       }
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      document.title = mod.route === '/' ? 'SQLV · Aprende SQL viéndolo' : `${mod.title} · SQLV`;
+      if (!keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+      document.title = mod.route === '/' ? t('common.app.title') : t('common.app.pageTitle', { title: mod.title });
     };
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -52,11 +54,13 @@ export function createRouter({ modules, outlet, context, onChange }) {
 
   return {
     start() {
-      addEventListener('hashchange', render);
+      addEventListener('hashchange', () => render());
       render();
     },
     navigate: (route) => {
       location.hash = route;
     },
+    /** Vuelve a montar la vista actual (p. ej. al cambiar de idioma) sin mover el scroll. */
+    reload: () => render({ keepScroll: true }),
   };
 }

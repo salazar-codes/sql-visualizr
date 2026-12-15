@@ -6,10 +6,13 @@
 .joins[data-join='INNER'], .join-type[data-type='INNER'] { --jc: var(--neon); }
 .join-board .connector__line, .join-board .connector__glow { stroke: var(--jc); }
 .join-board .connector__dot { fill: var(--jc); filter: drop-shadow(0 0 4px var(--jc)); }
-.join-side.is-mandatory .table-wrap { box-shadow: 0 0 0 2px var(--jc), 0 0 28px -8px var(--jc); border-radius: 12px; }
+.join-table { border-radius: 12px; }
+/* la tabla se recorta con las mismas esquinas que el marco, así no asoman esquinas cuadradas */
+.join-table .data-table { clip-path: inset(0 round 12px); }
+.join-side.is-mandatory .table-wrap { box-shadow: 0 0 0 2px var(--jc), 0 0 28px -10px var(--jc); }
 .must {
   margin-left: auto; padding: 2px 8px; border-radius: 3px; font: 700 0.68rem var(--font-mono); letter-spacing: 0.04em;
-  color: var(--forest-900); background: var(--jc);
+  color: var(--on-accent); background: var(--jc);
 }
 .join-type__label { transition: color 0.25s; }
 
@@ -50,7 +53,7 @@
 .t-drop { color: var(--rose); font-weight: 600; }
 .eqline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .eq { padding: 5px 10px; border-radius: 4px; font: 700 0.82rem var(--font-mono); }
-.eq--match { color: #fff; background: color-mix(in srgb, var(--jc) 25%, transparent); box-shadow: inset 0 0 0 1px var(--jc); }
+.eq--match { color: var(--text); background: color-mix(in srgb, var(--jc) 25%, transparent); box-shadow: inset 0 0 0 1px var(--jc); }
 .eq--kept { color: var(--jc); background: color-mix(in srgb, var(--jc) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jc) 60%, transparent); }
 .eq--total { color: var(--forest-900); background: var(--sand-100); }
 .eq__op { font: 700 1rem var(--font-mono); color: var(--text-muted); }
@@ -82,8 +85,8 @@
 .join-table .data-table td.is-label { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 .join-table tbody tr { cursor: pointer; transition: opacity 0.35s, background 0.35s, box-shadow 0.35s; }
 .join-table tr.is-match { box-shadow: inset 0 0 0 0 transparent; }
-[data-side='L'] tr.is-match .is-key { box-shadow: inset -3px 0 0 var(--jc); }
-[data-side='R'] tr.is-match .is-key { box-shadow: inset 3px 0 0 var(--jc); }
+/* la celda llave (donde nace la línea) se tiñe suave, sin barras que tapen el punto */
+.join-table tr.is-match .is-key { color: var(--text); font-weight: 600; background: color-mix(in srgb, var(--jc) 9%, transparent); }
 .join-table tr.is-kept { background: color-mix(in srgb, var(--jc) 10%, transparent); }
 .join-table tr.is-kept .is-key { color: var(--jc); }
 .join-table tr.is-dropped { opacity: 0.35; background: rgb(var(--rose-rgb) / 0.07); }
@@ -94,7 +97,6 @@
 .join-board .connector.is-hot .connector__line { stroke-width: 2.6; }
 
 .join-bottom { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0 24px; align-items: start; }
-.code-block { margin: 0; padding: 18px 20px; font-size: 0.9rem; line-height: 1.7; white-space: pre-wrap; }
 .join-result tbody tr { animation: rowIn 0.5s var(--ease-out) both; animation-delay: var(--d); }
 .join-result tr.is-kept { background: color-mix(in srgb, var(--jc) 7%, transparent); }
 .join-result tr.is-hot { background: color-mix(in srgb, var(--jc) 15%, transparent); }

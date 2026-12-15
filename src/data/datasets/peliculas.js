@@ -3,15 +3,15 @@ const rows = (cols, data) => data.map((r) => Object.fromEntries(cols.map((c, i) 
 
 export default {
   id: 'peliculas',
-  name: 'Películas',
+  name: { es: 'Películas', en: 'Movies' },
   icon: 'film',
-  accent: '#ff6a3d',
-  tagline: 'Clásicos, animación y ciencia ficción',
-  description: 'Películas famosas con su año, género, duración y calificación, y la tabla de sus directores.',
+  accent: '#ff6b5e',
+  tagline: { es: 'Clásicos, animación y ciencia ficción', en: 'Classics, animation and sci-fi' },
+  description: { es: 'Películas famosas con su año, género, duración y calificación, y la tabla de sus directores.', en: 'Famous movies with their year, genre, length and rating, plus the table of their directors.' },
   tables: [
     {
       name: 'directores',
-      description: 'Personas que dirigieron las películas.',
+      description: { es: 'Personas que dirigieron las películas.', en: 'People who directed the movies.' },
       labelColumn: 'nombre',
       columns: [
         { name: 'id', type: 'INTEGER', pk: true },
@@ -32,7 +32,7 @@ export default {
     },
     {
       name: 'peliculas',
-      description: 'Cada fila es una película. director_id apunta a directores.id.',
+      description: { es: 'Cada fila es una película. director_id apunta a directores.id.', en: 'Each row is a movie. director_id points to directores.id (NULL if unknown).' },
       labelColumn: 'titulo',
       columns: [
         { name: 'id', type: 'INTEGER', pk: true },
@@ -63,6 +63,8 @@ export default {
       ]),
     },
   ],
+  // Columnas y valores «típicos» que usan los ejemplos genéricos (errores comunes, apuntes).
+  teaching: { category: 'genero', value: 'Animación', value2: 'Drama', number: 'anio', threshold: 2010, rank: 'calificacion' },
   examples: {
     select: 'SELECT titulo, anio, calificacion\nFROM peliculas;',
     where: "SELECT titulo, genero, calificacion\nFROM peliculas\nWHERE calificacion >= 8.3;",

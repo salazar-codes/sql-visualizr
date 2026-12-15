@@ -1,0 +1,42 @@
+/* Mi progreso: anillo total, barras por sección e insignias. */
+.prog-top { display: grid; grid-template-columns: auto 1fr; gap: 18px; margin-bottom: 36px; }
+.ring { position: relative; width: 210px; aspect-ratio: 1; padding: 16px; display: grid; place-items: center; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring__track { fill: none; stroke: rgb(var(--sand-rgb) / 0.1); stroke-width: 12; }
+.ring__bar { fill: none; stroke: var(--neon); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease-out); filter: drop-shadow(0 0 8px rgb(var(--neon-rgb) / 0.5)); }
+.ring__label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring__label b { font: italic 400 2.8rem/1 var(--font-display); }
+.ring__label span { font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); }
+.prog-next { padding: 22px; display: grid; align-content: center; justify-items: start; gap: 8px; }
+.prog-next h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.2rem; }
+.prog-next p { margin: 0; color: var(--text-muted); }
+
+.prog-areas { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.prog-area { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 16px; text-decoration: none; color: var(--text); }
+.prog-area:hover { border-color: rgb(var(--neon-rgb) / 0.5); }
+.prog-area__name { display: flex; align-items: center; gap: 6px; font: italic 400 1.05rem var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+.prog-area__name .icon { color: var(--cyan); }
+.prog-area__count { font: 600 0.78rem var(--font-mono); color: var(--text-muted); }
+.bar { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: rgb(var(--sand-rgb) / 0.1); overflow: hidden; }
+.bar i { display: block; height: 100%; width: var(--p); border-radius: inherit; background: var(--neon); transition: width 0.8s var(--ease-out); }
+.prog-area.is-done .bar i { background: var(--cyan); }
+
+.badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.badge { display: grid; justify-items: center; gap: 6px; padding: 20px 14px; text-align: center; opacity: 0.6; }
+.badge.is-earned { opacity: 1; border-color: rgb(var(--neon-rgb) / 0.45); }
+.badge__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(var(--sand-rgb) / 0.08); color: var(--text-faint); }
+.badge.is-earned .badge__icon { background: var(--neon); color: #fff; box-shadow: 0 0 22px -4px rgb(var(--neon-rgb) / 0.8); }
+.badge b { font: italic 400 1.05rem var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+.badge small { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+.badge__state { font: 600 0.66rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-faint); }
+.badge.is-earned .badge__state { color: var(--neon); }
+
+.prog-reset { margin-top: 36px; display: flex; justify-content: center; }
+.prog-reset .is-armed { color: var(--rose); border-color: var(--rose); }
+
+@media (max-width: 640px) {
+  .prog-top { grid-template-columns: 1fr; justify-items: center; }
+  .ring { width: 190px; }
+  .prog-next { width: 100%; }
+}
+.prog-area__opt { margin-left: 6px; font: 600 0.65rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--violet); }

@@ -5,13 +5,14 @@
 import { html } from '../dom.js';
 import { icon } from '../icons.js';
 import { highlightSql } from '../sqlHighlight.js';
+import { t } from '../../i18n/index.js';
 
-export function createSqlEditor({ value = '', placeholder = '', onRun, onChange, label = 'Consulta SQL', runLabel = 'Ejecutar' } = {}) {
+export function createSqlEditor({ value = '', placeholder = '', onRun, onChange, label = t('common.editor.label'), runLabel = t('common.editor.run') } = {}) {
   const el = html(`
     <div class="editor glass">
       <div class="editor__bar">
         <span class="editor__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="editor__hint">Ctrl + Enter para ejecutar</span>
+        <span class="editor__hint">${t('common.editor.hint')}</span>
         <button type="button" class="btn btn--primary btn--sm editor__run">${icon('play', { size: 14 })}<span>${runLabel}</span></button>
       </div>
       <div class="editor__body">
@@ -54,7 +55,10 @@ export function createSqlEditor({ value = '', placeholder = '', onRun, onChange,
     focus: () => input.focus(),
     insert(text) {
       input.focus();
-      input.setRangeText(text, input.selectionStart, input.selectionEnd, 'end');
+      // agrega un espacio antes si el texto anterior no termina en espacio, coma o paréntesis
+      const before = input.value.slice(0, input.selectionStart);
+      const pad = before && !/[\s,(.]$/.test(before) ? ' ' : '';
+      input.setRangeText(pad + text, input.selectionStart, input.selectionEnd, 'end');
       paint();
     },
   };

@@ -3,15 +3,15 @@ const rows = (cols, data) => data.map((r) => Object.fromEntries(cols.map((c, i) 
 
 export default {
   id: 'canciones',
-  name: 'Canciones',
+  name: { es: 'Canciones', en: 'Songs' },
   icon: 'music',
-  accent: '#3de8ff',
-  tagline: 'Rock, pop, reguetón y más',
-  description: 'Canciones con su género, año, duración y reproducciones, y la tabla de artistas.',
+  accent: '#a78bfa',
+  tagline: { es: 'Rock, pop, reguetón y más', en: 'Rock, pop, reggaeton and more' },
+  description: { es: 'Canciones con su género, año, duración y reproducciones, y la tabla de artistas.', en: 'Songs with their genre, year, length and plays, plus the table of artists.' },
   tables: [
     {
       name: 'artistas',
-      description: 'Artistas y bandas.',
+      description: { es: 'Artistas y bandas.', en: 'Artists and bands.' },
       labelColumn: 'nombre',
       columns: [
         { name: 'id', type: 'INTEGER', pk: true },
@@ -31,7 +31,7 @@ export default {
     },
     {
       name: 'canciones',
-      description: 'Cada fila es una canción. artista_id apunta a artistas.id.',
+      description: { es: 'Cada fila es una canción. artista_id apunta a artistas.id.', en: 'Each row is a song. artista_id points to artistas.id.' },
       labelColumn: 'titulo',
       columns: [
         { name: 'id', type: 'INTEGER', pk: true },
@@ -60,6 +60,8 @@ export default {
       ]),
     },
   ],
+  // Columnas y valores «típicos» que usan los ejemplos genéricos (errores comunes, apuntes).
+  teaching: { category: 'genero', value: 'Rock', value2: 'Pop', number: 'anio', threshold: 2000, rank: 'reproducciones' },
   examples: {
     select: 'SELECT titulo, genero, anio\nFROM canciones;',
     where: "SELECT titulo, genero, reproducciones\nFROM canciones\nWHERE genero = 'Rock' AND anio < 1990;",

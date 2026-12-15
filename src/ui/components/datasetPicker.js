@@ -1,53 +1,82 @@
 /**
- * Selector de set de datos (Películas / Pokémon / Canciones).
- * variant 'pill': compacto para la barra superior. variant 'cards': grande para el home.
+ * Selector de set de datos.
+ *  - variant 'cards': tarjetas grandes para el inicio.
+ *  - variant 'menu':  botón compacto con menú para la barra superior (crece bien si hay muchos sets).
+ * Los textos del set vienen como { es, en } y se resuelven con tx().
  */
 import { html, escapeHtml } from '../dom.js';
 import { icon } from '../icons.js';
+import { t, tx } from '../../i18n/index.js';
+import { createPopover } from './popover.js';
 
-export function createDatasetPicker({ datasets, store, variant = 'pill' }) {
-  const el = html(`<div class="dataset-picker dataset-picker--${variant}" role="radiogroup" aria-label="Set de datos"></div>`);
+const card = (d) => `
+  <button type="button" role="radio" class="dataset-card glass" data-id="${d.id}" style="--accent:${d.accent}">
+    <span class="dataset-card__icon">${icon(d.icon, { size: 28 })}</span>
+    <span class="dataset-card__name">${escapeHtml(tx(d.name))}</span>
+    <span class="dataset-card__tag">${escapeHtml(tx(d.tagline))}</span>
+    <span class="dataset-card__meta">${d.tables.map((tb) => `<code>${tb.name}</code>`).join(' + ')}</span>
+    <span class="dataset-card__check">${icon('check', { size: 16 })}</span>
+  </button>`;
 
-  el.innerHTML = datasets
-    .map((d) =>
-      variant === 'cards'
-        ? `<button type="button" role="radio" class="dataset-card glass" data-id="${d.id}" style="--accent:${d.accent}">
-             <span class="dataset-card__icon">${icon(d.icon, { size: 28 })}</span>
-             <span class="dataset-card__name">${escapeHtml(d.name)}</span>
-             <span class="dataset-card__tag">${escapeHtml(d.tagline)}</span>
-             <span class="dataset-card__meta">${d.tables.map((t) => `<code>${t.name}</code>`).join(' + ')}</span>
-             <span class="dataset-card__check">${icon('check', { size: 16 })}</span>
-           </button>`
-        : `<button type="button" role="radio" class="dataset-pill" data-id="${d.id}" style="--accent:${d.accent}" title="${escapeHtml(d.description)}">
-             ${icon(d.icon, { size: 16 })}<span>${escapeHtml(d.name)}</span>
-           </button>`,
-    )
-    .join('');
+const option = (d) => `
+  <button type="button" role="menuitemradio" class="dataset-option" data-id="${d.id}" style="--accent:${d.accent}" data-close>
+    <span class="dataset-option__icon">${icon(d.icon, { size: 18 })}</span>
+    <span class="dataset-option__text"><b>${escapeHtml(tx(d.name))}</b><small>${escapeHtml(tx(d.tagline))}</small></span>
+    <span class="dataset-option__check">${icon('check', { size: 14 })}</span>
+  </button>`;
+
+export function createDatasetPicker({ datasets, store, variant = 'menu' }) {
+  const byId = (id) => datasets.find((d) => d.id === id) ?? datasets[0];
+  let pop = null;
+  let el;
+
+  if (variant === 'cards') {
+    el = html(`<div class="dataset-picker dataset-picker--cards" role="radiogroup" aria-label="${t('common.nav.datasets')}">${datasets.map(card).join('')}</div>`);
+  } else {
+    el = html(`
+      <div class="dataset-menu">
+        <button type="button" class="dataset-menu__btn" aria-label="${t('common.nav.datasets')}"></button>
+        <div class="dataset-menu__panel popover" role="menu" aria-label="${t('common.nav.datasets')}">
+          <p class="popover__title">${t('common.nav.datasets')}</p>
+          ${datasets.map(option).join('')}
+        </div>
+      </div>`);
+    pop = createPopover(el.querySelector('.dataset-menu__btn'), el.querySelector('.dataset-menu__panel'));
+  }
 
   const sync = ({ datasetId }) => {
     el.querySelectorAll('[data-id]').forEach((b) => {
       const active = b.dataset.id === datasetId;
       b.setAttribute('aria-checked', String(active));
-      b.tabIndex = active ? 0 : -1;
+      if (variant === 'cards') b.tabIndex = active ? 0 : -1;
     });
+    if (variant !== 'cards') {
+      const d = byId(datasetId);
+      const btn = el.querySelector('.dataset-menu__btn');
+      btn.style.setProperty('--accent', d.accent);
+      btn.innerHTML = `${icon(d.icon, { size: 16 })}<span>${escapeHtml(tx(d.name))}</span>${icon('chevron', { size: 14 })}`;
+      btn.title = tx(d.description);
+    }
   };
 
   el.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-id]');
     if (btn) store.set({ datasetId: btn.dataset.id });
   });
-  // Flechas para moverse entre opciones (patrón accesible de radiogroup).
-  el.addEventListener('keydown', (e) => {
-    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
-    e.preventDefault();
-    const ids = datasets.map((d) => d.id);
-    const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
-    const next = ids[(ids.indexOf(store.get().datasetId) + step + ids.length) % ids.length];
-    store.set({ datasetId: next });
-    el.querySelector(`[data-id="${next}"]`).focus();
-  });
+  // Flechas entre tarjetas (patrón accesible de radiogroup).
+  if (variant === 'cards') {
+    el.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      const ids = datasets.map((d) => d.id);
+      const step = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1;
+      const next = ids[(ids.indexOf(store.get().datasetId) + step + ids.length) % ids.length];
+      store.set({ datasetId: next });
+      el.querySelector(`[data-id="${next}"]`).focus();
+    });
+  }
 
   sync(store.get());
   const unsubscribe = store.subscribe(sync);
-  return { el, destroy: unsubscribe };
+  return { el, destroy: () => { unsubscribe(); pop?.destroy(); } };
 }

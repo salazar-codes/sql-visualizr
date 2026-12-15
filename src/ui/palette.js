@@ -1,14 +1,12 @@
-/** Colores "de spray" compartidos por JS (explicador, grupos, escena 3D). Deben coincidir con tokens.css. */
+/**
+ * Colores "de spray" que usa JS (explicador, grupos animados). Son variables CSS para que cada
+ * tema tenga su versión legible: los valores viven en styles/tokens.css (--sp-*).
+ * Solo sirven dentro de CSS (style="--c: …"); la escena 3D tiene sus propios colores.
+ */
+const v = (name) => `var(--sp-${name})`;
 export const SPRAY = {
-  fuchsia: '#ff2e93',
-  chalk: '#f4f1ea',
-  acid: '#e6ff3b',
-  cyan: '#3de8ff',
-  violet: '#a970ff',
-  orange: '#ff6a3d',
-  bubblegum: '#ff9ccc',
-  lime: '#7dff5a',
-  concrete: '#8d8d95',
+  fuchsia: v('fuchsia'), chalk: v('chalk'), acid: v('acid'), cyan: v('cyan'), violet: v('violet'),
+  orange: v('orange'), bubblegum: v('bubblegum'), lime: v('lime'), concrete: v('concrete'),
 };
 
 export const GROUP_COLORS = [SPRAY.fuchsia, SPRAY.acid, SPRAY.cyan, SPRAY.orange, SPRAY.violet, SPRAY.lime, SPRAY.bubblegum, SPRAY.chalk];

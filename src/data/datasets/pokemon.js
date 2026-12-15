@@ -3,15 +3,15 @@ const rows = (cols, data) => data.map((r) => Object.fromEntries(cols.map((c, i) 
 
 export default {
   id: 'pokemon',
-  name: 'Pokémon',
+  name: { es: 'Pokémon', en: 'Pokémon' },
   icon: 'spark',
-  accent: '#e6ff3b',
-  tagline: 'Tipos, niveles y entrenadores',
-  description: 'Pokémon con su tipo, nivel, ataque y defensa, y la tabla de entrenadores que los capturaron.',
+  accent: '#f5b942',
+  tagline: { es: 'Tipos, niveles y entrenadores', en: 'Types, levels and trainers' },
+  description: { es: 'Pokémon con su tipo, nivel, ataque y defensa, y la tabla de entrenadores que los capturaron.', en: 'Pokémon with their type, level, attack and defense, plus the table of trainers who caught them.' },
   tables: [
     {
       name: 'entrenadores',
-      description: 'Personas que entrenan Pokémon.',
+      description: { es: 'Personas que entrenan Pokémon.', en: 'People who train Pokémon.' },
       labelColumn: 'nombre',
       columns: [
         { name: 'id', type: 'INTEGER', pk: true },
@@ -30,7 +30,7 @@ export default {
     },
     {
       name: 'pokemon',
-      description: 'Cada fila es un Pokémon. entrenador_id apunta a entrenadores.id (NULL si es salvaje).',
+      description: { es: 'Cada fila es un Pokémon. entrenador_id apunta a entrenadores.id (NULL si es salvaje).', en: 'Each row is a Pokémon. entrenador_id points to entrenadores.id (NULL if it is wild).' },
       labelColumn: 'nombre',
       columns: [
         { name: 'id', type: 'INTEGER', pk: true },
@@ -59,6 +59,8 @@ export default {
       ]),
     },
   ],
+  // Columnas y valores «típicos» que usan los ejemplos genéricos (errores comunes, apuntes).
+  teaching: { category: 'tipo', value: 'Agua', value2: 'Fuego', number: 'nivel', threshold: 25, rank: 'ataque' },
   examples: {
     select: 'SELECT nombre, tipo, nivel\nFROM pokemon;',
     where: "SELECT nombre, tipo, ataque\nFROM pokemon\nWHERE tipo = 'Agua' OR ataque > 100;",

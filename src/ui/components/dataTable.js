@@ -3,6 +3,7 @@
  * fila lleve data-row para poder animarla (filtrar, ordenar, unir).
  */
 import { escapeHtml } from '../dom.js';
+import { t } from '../../i18n/index.js';
 
 export function formatCell(value) {
   if (value === null || value === undefined) return '<span class="cell-null">NULL</span>';
@@ -14,7 +15,7 @@ export function renderDataTable({ columns, rows, caption, rowKeys, compact = fal
   const head = columns
     .map((c) => {
       const meta = columnMeta[c] ?? {};
-      const badge = meta.pk ? '<i class="key key--pk" title="Llave primaria">PK</i>' : meta.fk ? '<i class="key key--fk" title="Llave foránea">FK</i>' : '';
+      const badge = meta.pk ? `<i class="key key--pk" title="${t('common.table.pk')}">PK</i>` : meta.fk ? `<i class="key key--fk" title="${t('common.table.fk')}">FK</i>` : '';
       return `<th scope="col">${escapeHtml(c)}${badge}</th>`;
     })
     .join('');
