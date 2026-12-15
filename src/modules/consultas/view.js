@@ -5,11 +5,13 @@
 import './consultas.css';
 import { icon } from '../../ui/icons.js';
 import { escapeHtml, prefersReducedMotion } from '../../ui/dom.js';
+import { createSchemaPanel } from '../../ui/components/schemaPanel.js';
 import { createSqlEditor } from '../../ui/components/sqlEditor.js';
 import { createExplainPanel, CLAUSE_COLORS } from '../../ui/components/explainPanel.js';
 import { renderResult } from '../../ui/components/resultView.js';
 import { buildPipeline } from '../../core/sql/pipeline.js';
 import { createStage } from './stage.js';
+import { t } from '../../i18n/index.js';
 
 const EXAMPLE_TABS = [
   ['select', 'SELECT'],
@@ -19,25 +21,28 @@ const EXAMPLE_TABS = [
 ];
 
 function caption(step, p) {
-  const b = (type) => escapeHtml(p.query.clauses.find((c) => c.type === type)?.body ?? '');
+  const body = (type) => escapeHtml(p.query.clauses.find((c) => c.type === type)?.body ?? '');
+  const c = (key, vars) => t(`consultas.caption.${key}`, vars);
   switch (step.kind) {
-    case 'from': return `<b>FROM ${escapeHtml(p.query.table)}</b>: entran las ${step.count} filas de la tabla. Todavía no se filtra nada.`;
-    case 'where': return `<b>WHERE ${b('WHERE')}</b>: se revisa fila por fila. Pasan <b>${step.count}</b> de ${step.total}; las rojas se descartan.`;
-    case 'group': return step.implicit
-      ? 'Hay una función de agregado sin GROUP BY, así que <b>todas las filas forman un solo grupo</b>.'
-      : `<b>GROUP BY ${b('GROUP BY')}</b>: las filas con el mismo valor se juntan. Hay <b>${step.groups.length} grupos</b>; cada color es uno.`;
-    case 'select': return `<b>SELECT</b>: de todas las columnas se quedan ${step.columns.map((c) => `<code>${escapeHtml(c)}</code>`).join(', ') || 'las calculadas'}${step.computed ? `, y se calculan ${step.computed} columna(s) nuevas` : ''}. Las demás se apagan.`;
-    case 'aggregate': return step.clause === 'SELECT DISTINCT'
-      ? `<b>SELECT DISTINCT</b>: se quitan los repetidos y quedan <b>${step.rows.length}</b> filas.`
-      : `<b>SELECT</b>: cada grupo se resume en <b>una sola fila</b> usando las funciones de agregado. Quedan ${step.rows.length}.`;
-    case 'having': return `<b>HAVING ${b('HAVING')}</b>: se descartan grupos enteros. Quedan <b>${step.count}</b> de ${step.total}.`;
-    case 'order': return `<b>ORDER BY ${b('ORDER BY')}</b>: mira cómo las filas cambian de lugar.`;
-    case 'limit': return `<b>LIMIT ${b('LIMIT')}</b>: solo se quedan las primeras <b>${step.count}</b>.`;
+    case 'from': return c('from', { table: escapeHtml(p.query.table), count: step.count });
+    case 'where': return c('where', { body: body('WHERE'), count: step.count, total: step.total });
+    case 'group': return step.implicit ? c('groupImplicit') : c('group', { body: body('GROUP BY'), n: step.groups.length });
+    case 'select': return c('select', {
+      cols: step.columns.map((col) => `<code>${escapeHtml(col)}</code>`).join(', ') || t('consultas.computed'),
+      computed: step.computed, empty: Boolean(p.result && !p.result.rows.length),
+    });
+    case 'aggregate': return step.clause === 'SELECT DISTINCT' ? c('distinct', { n: step.rows.length }) : c('aggregate', { n: step.rows.length });
+    case 'having': return c('having', { body: body('HAVING'), count: step.count, total: step.total });
+    case 'order': return c('order', { body: body('ORDER BY') });
+    case 'limit': return c('limit', { body: body('LIMIT'), count: step.count });
     default: return '';
   }
 }
 
-export function mount(el, { store, db, getDataset }) {
+/** Nombre visible de un paso: 'AGG' es el agrupado implícito (sin GROUP BY). */
+const stepLabel = (clause) => (clause === 'AGG' ? t('sql.pipeline.aggregate') : clause);
+
+export function mount(el, { store, db, getDataset, progress }) {
   const fromUrl = new URLSearchParams(location.hash.split('?')[1] ?? '').get('q');
   let tab = fromUrl ? null : 'where';
   let pipeline = null;
@@ -48,37 +53,34 @@ export function mount(el, { store, db, getDataset }) {
   el.innerHTML = `
     <section class="page consultas">
       <header class="page-head">
-        <span class="eyebrow">Módulo 2</span>
-        <h1>Consultas paso a paso</h1>
-        <p class="lead">Escribe (o elige) una consulta y mírala ejecutarse en el orden real en que la lee SQLite. Debajo, cada parte explicada en español.</p>
+        <span class="eyebrow">${t('consultas.eyebrow')}</span>
+        <h1>${t('consultas.title')}</h1>
+        <p class="lead">${t('consultas.lead')}</p>
       </header>
 
-      <div class="tabs" role="tablist" aria-label="Ejemplos">
+      <div class="tabs" role="tablist" aria-label="${t('consultas.examples')}">
         ${EXAMPLE_TABS.map(([id, label]) => `<button type="button" role="tab" class="tab" data-tab="${id}">${label}</button>`).join('')}
       </div>
 
       <div class="lab">
         <div class="lab__left">
           <div class="editor-slot"></div>
-          <details class="schema-hint glass">
-            <summary>${icon('table', { size: 16 })} Tablas y columnas disponibles</summary>
-            <div class="schema-hint__body"></div>
-          </details>
+          <div class="schema-slot"></div>
         </div>
 
         <div class="lab__right glass">
           <header class="lab__head">
-            <h2 class="lab__title">Así la ejecuta SQLite</h2>
-            <p class="lab__help">Cada botón es un paso, en el orden <b>real</b> de ejecución. La animación avanza sola; puedes pausarla, o tocar un paso para ir directo a él.</p>
+            <h2 class="lab__title">${t('consultas.runTitle')}</h2>
+            <p class="lab__help">${t('consultas.runHelp')}</p>
           </header>
-          <div class="stepper" aria-label="Orden de ejecución"></div>
+          <div class="stepper" aria-label="${t('consultas.order')}"></div>
           <div class="stage__controls">
             <div class="stage__progress" aria-hidden="true"><i></i></div>
             <span class="stage__count"></span>
             <div class="stage__buttons">
-              <button type="button" class="btn btn--ghost btn--sm" data-act="prev"><span class="flip">${icon('arrow', { size: 14 })}</span><span class="hide-sm">Paso</span> anterior</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-act="prev"><span class="flip">${icon('arrow', { size: 14 })}</span>${t('consultas.prev')}</button>
               <button type="button" class="btn btn--primary btn--sm" data-act="play"></button>
-              <button type="button" class="btn btn--ghost btn--sm" data-act="next"><span class="hide-sm">Paso</span> siguiente ${icon('arrow', { size: 14 })}</button>
+              <button type="button" class="btn btn--ghost btn--sm" data-act="next">${t('consultas.next')} ${icon('arrow', { size: 14 })}</button>
             </div>
           </div>
           <p class="stage__caption" aria-live="polite"></p>
@@ -87,12 +89,12 @@ export function mount(el, { store, db, getDataset }) {
       </div>
 
       <section class="block">
-        <h2 class="block__title">${icon('check', { size: 18 })} Resultado</h2>
+        <h2 class="block__title">${icon('check', { size: 18 })} ${t('consultas.result')}</h2>
         <div class="result"></div>
       </section>
 
       <section class="block">
-        <h2 class="block__title">${icon('bulb', { size: 18 })} ¿Qué hace cada parte?</h2>
+        <h2 class="block__title">${icon('bulb', { size: 18 })} ${t('consultas.parts')}</h2>
         <div class="explain-slot glass"></div>
       </section>
     </section>`;
@@ -108,12 +110,9 @@ export function mount(el, { store, db, getDataset }) {
   });
   $('.editor-slot').append(editor.el);
 
-  const renderSchema = () => {
-    const ds = getDataset(store.get().datasetId);
-    $('.schema-hint__body').innerHTML = ds.tables
-      .map((t) => `<div><code class="schema-hint__table">${t.name}</code> ${t.columns.map((c) => `<button type="button" class="schema-hint__col" data-insert="${c.name}">${c.name}</button>`).join('')}</div>`)
-      .join('');
-  };
+  const schema = createSchemaPanel({ collapsible: true, open: false, onInsert: (text) => editor.insert(text) });
+  $('.schema-slot').append(schema.el);
+  const renderSchema = () => schema.update(getDataset(store.get().datasetId));
 
   const syncTabs = () => el.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
 
@@ -124,8 +123,8 @@ export function mount(el, { store, db, getDataset }) {
     if (!btn) return;
     const atEnd = pipeline && k >= pipeline.steps.length - 1;
     btn.innerHTML = timer
-      ? `${icon('pause', { size: 14 })} Pausar animación`
-      : atEnd ? `${icon('replay', { size: 14 })} Ver de nuevo` : `${icon('play', { size: 14 })} Reproducir animación`;
+      ? `${icon('pause', { size: 14 })} ${t('consultas.pause')}`
+      : atEnd ? `${icon('replay', { size: 14 })} ${t('consultas.replay')}` : `${icon('play', { size: 14 })} ${t('consultas.play')}`;
     el.querySelector('.lab__right')?.classList.toggle('is-playing', Boolean(timer));
   }
 
@@ -147,7 +146,7 @@ export function mount(el, { store, db, getDataset }) {
     });
     $('[data-act="prev"]').disabled = k === 0;
     $('[data-act="next"]').disabled = k === pipeline.steps.length - 1;
-    $('.stage__count').textContent = `Paso ${k + 1} de ${pipeline.steps.length}`;
+    $('.stage__count').textContent = t('consultas.count', { n: k + 1, total: pipeline.steps.length });
     $('.stage__progress i').style.setProperty('--p', `${(k / Math.max(1, pipeline.steps.length - 1)) * 100}%`);
     if (k === pipeline.steps.length - 1) stopPlay();
     else paintPlay();
@@ -166,8 +165,9 @@ export function mount(el, { store, db, getDataset }) {
     if (!store.get().dbReady) return;
     explain.update(sql);
     pipeline = buildPipeline(sql, db.query);
+    if (!pipeline.error) progress?.mark('consultas', pipeline.steps.map((s) => s.kind));
     stage.load(pipeline);
-    $('.result').innerHTML = renderResult(pipeline.error ? { error: pipeline.error } : pipeline.result);
+    $('.result').innerHTML = renderResult(pipeline.error ? { error: pipeline.error } : pipeline.result, { sql });
 
     const ok = pipeline.supported && !pipeline.error && pipeline.steps.length;
     el.querySelector('.lab__right').classList.toggle('is-empty', !ok);
@@ -175,31 +175,30 @@ export function mount(el, { store, db, getDataset }) {
       stage.clear();
       $('.stepper').innerHTML = '';
       $('.stage__caption').innerHTML = pipeline.error
-        ? 'Corrige el error para ver la animación.'
-        : `${escapeHtml(pipeline.reason ?? '')}${pipeline.reason?.includes('JOIN') ? ' <a href="#/joins">Ir a JOIN →</a>' : ''}`;
+        ? t('consultas.fixError')
+        : `${escapeHtml(pipeline.reason ?? '')}${pipeline.reasonCode === 'join' ? ` <a href="#/joins">${t('consultas.goJoin')}</a>` : ''}`;
       return;
     }
     $('.stepper').innerHTML = pipeline.steps
-      .map((s, i) => `<button type="button" class="stepper__step" data-step="${i}" style="--c:${CLAUSE_COLORS[s.clause.replace('SELECT DISTINCT', 'SELECT').replace('Agregado', 'GROUP BY')] ?? '#f4f1ea'}"><span>${i + 1}</span>${escapeHtml(s.clause)}</button>`)
+      .map((s, i) => `<button type="button" class="stepper__step" data-step="${i}" style="--c:${CLAUSE_COLORS[s.clause.replace('SELECT DISTINCT', 'SELECT').replace('AGG', 'GROUP BY')] ?? '#f4f1ea'}"><span>${i + 1}</span>${escapeHtml(stepLabel(s.clause))}</button>`)
       .join('');
     go(0);
     if (!prefersReducedMotion()) play();
   }
 
   el.addEventListener('click', (e) => {
-    const t = e.target.closest('button');
-    if (!t) return;
-    if (t.dataset.tab) {
-      tab = t.dataset.tab;
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.tab) {
+      tab = b.dataset.tab;
       syncTabs();
       editor.setValue(getDataset(store.get().datasetId).examples[tab]);
       run(editor.getValue());
     }
-    if (t.dataset.step) { stopPlay(); go(Number(t.dataset.step)); }
-    if (t.dataset.act === 'prev') { stopPlay(); go(k - 1); }
-    if (t.dataset.act === 'next') { stopPlay(); go(k + 1); }
-    if (t.dataset.act === 'play') play();
-    if (t.dataset.insert) editor.insert(t.dataset.insert);
+    if (b.dataset.step) { stopPlay(); go(Number(b.dataset.step)); }
+    if (b.dataset.act === 'prev') { stopPlay(); go(k - 1); }
+    if (b.dataset.act === 'next') { stopPlay(); go(k + 1); }
+    if (b.dataset.act === 'play') play();
   });
 
   syncTabs();

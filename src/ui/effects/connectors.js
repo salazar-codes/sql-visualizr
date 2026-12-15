@@ -59,7 +59,7 @@ export function createConnectorLayer(container) {
       }
       for (const [x, y] of [a, b]) {
         const c = document.createElementNS(NS, 'circle');
-        c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 3.5);
+        c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4.5);
         c.setAttribute('class', 'connector__dot');
         g.append(c);
       }

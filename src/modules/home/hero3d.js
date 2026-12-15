@@ -16,7 +16,7 @@ const TONES = {
   keyword: { color: '#ff2e93', glow: 'rgba(255,46,147,0.9)', font: 'Anton', size: 64 },
   column: { color: '#f4f1ea', glow: 'rgba(244,241,234,0.35)', font: '"Permanent Marker"', size: 54 },
   value: { color: '#b8b8c2', glow: 'rgba(184,184,194,0.3)', font: '"JetBrains Mono Variable"', size: 48 },
-  null: { color: '#e6ff3b', glow: 'rgba(230,255,59,0.6)', font: 'Anton', size: 56 },
+  null: { color: '#f5b942', glow: 'rgba(245,185,66,0.6)', font: 'Anton', size: 56 },
 };
 const FONT_FAMILY = '"JetBrains Mono Variable", ui-monospace, monospace';
 

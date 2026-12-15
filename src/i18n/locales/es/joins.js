@@ -1,0 +1,32 @@
+/** Textos del módulo JOIN. */
+export default {
+  eyebrow: 'Módulo 3',
+  title: 'JOIN: unir dos tablas',
+  lead: 'Un JOIN junta filas de dos tablas cuando una columna coincide. Las líneas muestran qué filas se emparejan. Cambia el tipo de JOIN y mira qué filas sobreviven.',
+  typeLabel: 'Tipo de JOIN',
+  venn: { orphan: 'sin pareja', pairs: 'parejas' },
+  left: 'izquierda',
+  right: 'derecha',
+  keepAll: 'se conservan todas sus filas',
+  how: 'Paso a paso con estos datos',
+  countLabel: 'Cuenta del resultado',
+  kept: '<span class="t-kept">se conservan</span> (lo que falta se rellena con NULL)',
+  dropped: '<span class="t-drop">se descartan</span>',
+  steps: {
+    compare: ({ L, R, on }) => `SQL compara cada fila de <code>${L}</code> con cada fila de <code>${R}</code> usando la condición <code>ON ${on}</code>.`,
+    pairs: ({ n }) => `Encuentra <b>${n} parejas</b>: cada pareja es una fila del resultado.`,
+    orphans: ({ n, table, fate }) => `${n} fila(s) de <code>${table}</code> no tienen pareja: ${fate}.`,
+    allMatched: ({ table }) => `Todas las filas de <code>${table}</code> tienen pareja.`,
+  },
+  eq: {
+    pairs: ({ n }) => `${n} parejas`,
+    fromLeft: ({ n }) => `${n} de la izquierda`,
+    fromRight: ({ n }) => `${n} de la derecha`,
+    rows: ({ n }) => `${n} filas`,
+  },
+  legendLabel: 'Cómo leer las tablas',
+  legend: { match: 'Con pareja (unida por una línea)', kept: 'Sin pareja, pero se conserva', drop: 'Sin pareja, se descarta' },
+  swap: 'Intercambiar tablas',
+  query: 'La consulta',
+  result: 'Resultado',
+};

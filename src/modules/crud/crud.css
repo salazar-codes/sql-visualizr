@@ -1,0 +1,5 @@
+/* CRUD: explicación + editor a la izquierda, tabla antes → después a la derecha. */
+.crud__left, .crud__right { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; min-width: 0; }
+.crud__status { display: grid; gap: 10px; }
+.crud__status:empty { display: none; }
+.crud__table-title { margin: 0; }

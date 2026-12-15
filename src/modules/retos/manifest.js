@@ -3,9 +3,9 @@ import { defineModule } from '../../app/defineModule.js';
 export default defineModule({
   id: 'retos',
   route: '/retos',
-  title: 'Retos',
-  summary: 'Te mostramos un resultado: escribe la consulta que lo devuelve.',
+  group: 'practice',
+  path: true,
   icon: 'target',
-  order: 40,
+  order: 50,
   load: () => import('./view.js'),
 });

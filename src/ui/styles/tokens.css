@@ -7,6 +7,10 @@
 :root {
   color-scheme: dark;
 
+  /* colores de spray que usa JS (cláusulas, grupos); cada tema tiene su versión legible */
+  --sp-fuchsia: #ff2e93; --sp-chalk: #f4f1ea; --sp-acid: #f5b942; --sp-cyan: #5ccfc0; --sp-violet: #a78bfa;
+  --sp-orange: #ff6b5e; --sp-bubblegum: #ff9ccc; --sp-lime: #9bd98f; --sp-concrete: #8d8d95;
+
   /* concreto */
   --forest-950: #050506;
   --forest-900: #0c0c0e;
@@ -25,13 +29,14 @@
   /* spray */
   --neon: #ff2e93;          /* fucsia: acento principal, "pasa", "coincide" */
   --neon-rgb: 255 46 147;
-  --amber: #e6ff3b;         /* ácido: llaves primarias, "se conserva con NULL" */
-  --amber-rgb: 230 255 59;
-  --rose: #ff6a3d;          /* naranja: "se descarta", errores */
-  --rose-rgb: 255 106 61;
+  /* acentos de la misma familia cálida que el fucsia: dorado, coral, menta y lavanda */
+  --amber: #f5b942;         /* dorado: llaves primarias, "se conserva con NULL" */
+  --amber-rgb: 245 185 66;
+  --rose: #ff6b5e;          /* coral: "se descarta", errores */
+  --rose-rgb: 255 107 94;
   --sky: #b9b9c4;           /* números */
-  --cyan: #3de8ff;
-  --violet: #a970ff;
+  --cyan: #5ccfc0;
+  --violet: #a78bfa;
   --dataset-accent: var(--amber);
 
   --bg: var(--forest-900);
@@ -58,6 +63,13 @@
   /* trazo de brocha: se usa como máscara para resaltar (como un menú pintado en la pared) */
   --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.08 .6' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='7'/%3E%3C/filter%3E%3Cpath filter='url(%23r)' d='M6 10 C40 5 90 7 150 4 L194 7 C197 14 198 26 193 33 L140 35 C100 38 40 34 8 36 C3 28 2 18 6 10Z'/%3E%3C/svg%3E");
 
+  /* constantes que NO cambian con el tema */
+  --on-accent: #0c0c0e;     /* texto sobre fondos de acento (fucsia, ácido, cian…) */
+  --paper-ink: #0c0c0e;     /* tinta de la sección «papel» del inicio */
+  --paper: #ecebe6;
+  --chalk-hover: #ffffff;
+  --vignette: rgb(0 0 0 / 0.6);
+
   --topbar-h: 66px;
   --bottomnav-h: 0px;
   --page-max: 1180px;
@@ -65,6 +77,54 @@
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Temas claros ----------------------------------------------------
+ * Los pares «tiza sobre concreto» se invierten: --sand-* pasa a ser tinta oscura y
+ * --forest-* pasa a ser papel. Así los componentes no necesitan saber del tema.
+ */
+:root[data-theme='claro'], :root[data-theme='papel'] {
+  color-scheme: light;
+  --neon: #d61c78;  --neon-rgb: 214 28 120;
+  --amber: #9a6700; --amber-rgb: 154 103 0;
+  --rose: #c9443a;  --rose-rgb: 201 68 58;
+  --sky: #55555f;
+  --cyan: #13807a;
+  --violet: #6d4fd6;
+  --shadow: 0 18px 40px -18px rgb(60 50 20 / 0.35);
+  --glow-neon: 0 0 10px rgb(var(--neon-rgb) / 0.3);
+  --chalk-hover: #2b2a2f;
+  --vignette: transparent;
+}
+:root[data-theme='claro'], :root[data-theme='papel'] {
+  /* en fondo claro los sprays se oscurecen para que se lean como texto y como línea */
+  --sp-fuchsia: #c2306f; --sp-chalk: #55534a; --sp-acid: #9a6700; --sp-cyan: #13807a; --sp-violet: #6d4fd6;
+  --sp-orange: #c9443a; --sp-bubblegum: #a8407a; --sp-lime: #3f7f3a; --sp-concrete: #6b6b73;
+}
+:root[data-theme='claro'] {
+  /* Claro: blanco limpio y grises neutros (sin tinte crema, para distinguirlo de Papel) */
+  --forest-950: #ffffff; --forest-900: #f7f7f8; --forest-800: #eeeef1; --forest-700: #e4e4e9; --forest-600: #d4d4db; --forest-500: #b9b9c3;
+  --ink-rgb: 255 255 255; --wall-rgb: 243 243 246;
+  --sand-100: #17161a; --sand-200: #3b3a40; --sand-rgb: 20 19 23;
+  --text: #141317;
+  --paper: #ececf0;
+}
+:root[data-theme='papel'] {
+  /* Papel: hoja amarillenta, como los temas cálidos de los editores (tipo Solarized Light).
+     Bien distinto del Claro: fondo amarillo papel, tinta café oscuro y acentos apagados. */
+  --forest-950: #fdf6e3; --forest-900: #f3e9cc; --forest-800: #eadcb7; --forest-700: #e0d0a3; --forest-600: #d1bd8a; --forest-500: #b9a26b;
+  --ink-rgb: 253 246 227; --wall-rgb: 238 226 190;
+  --sand-100: #3b3323; --sand-200: #5c523b; --sand-rgb: 59 51 35;
+  --text: #3b3323;
+  --text-muted: rgb(var(--sand-rgb) / 0.82);
+  --text-faint: rgb(var(--sand-rgb) / 0.62);
+  --neon: #b52a6a; --neon-rgb: 181 42 106;
+  --amber: #8a5f00; --amber-rgb: 138 95 0;
+  --rose: #b63e32; --rose-rgb: 182 62 50;
+  --cyan: #1d7a70;
+  --violet: #5f4fb8;
+  --sky: #5c6f78;
+  --paper: #fdf6e3;
 }
 
 @media (max-width: 720px) {

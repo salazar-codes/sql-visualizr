@@ -6,7 +6,8 @@
 import peliculas from './peliculas.js';
 import pokemon from './pokemon.js';
 import canciones from './canciones.js';
+import tienda from './tienda.js';
 
-export const datasets = [peliculas, pokemon, canciones];
+export const datasets = [peliculas, pokemon, canciones, tienda];
 export const defaultDatasetId = peliculas.id;
 export const getDataset = (id) => datasets.find((d) => d.id === id) ?? datasets[0];

@@ -1,0 +1,32 @@
+/** Texts for the JOIN module. */
+export default {
+  eyebrow: 'Module 3',
+  title: 'JOIN: combining two tables',
+  lead: 'A JOIN puts rows from two tables together when a column matches. The lines show which rows pair up. Change the JOIN type and see which rows survive.',
+  typeLabel: 'JOIN type',
+  venn: { orphan: 'no match', pairs: 'pairs' },
+  left: 'left',
+  right: 'right',
+  keepAll: 'all its rows are kept',
+  how: 'Step by step with this data',
+  countLabel: 'Result count',
+  kept: '<span class="t-kept">are kept</span> (the missing part is filled with NULL)',
+  dropped: '<span class="t-drop">are dropped</span>',
+  steps: {
+    compare: ({ L, R, on }) => `SQL compares every row of <code>${L}</code> with every row of <code>${R}</code> using the condition <code>ON ${on}</code>.`,
+    pairs: ({ n }) => `It finds <b>${n} pairs</b>: each pair is one row of the result.`,
+    orphans: ({ n, table, fate }) => `${n} row(s) of <code>${table}</code> have no match: they ${fate}.`,
+    allMatched: ({ table }) => `Every row of <code>${table}</code> has a match.`,
+  },
+  eq: {
+    pairs: ({ n }) => `${n} pairs`,
+    fromLeft: ({ n }) => `${n} from the left`,
+    fromRight: ({ n }) => `${n} from the right`,
+    rows: ({ n }) => `${n} rows`,
+  },
+  legendLabel: 'How to read the tables',
+  legend: { match: 'Matched (joined by a line)', kept: 'No match, but kept', drop: 'No match, dropped' },
+  swap: 'Swap tables',
+  query: 'The query',
+  result: 'Result',
+};

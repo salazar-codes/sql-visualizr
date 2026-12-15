@@ -1,0 +1,27 @@
+/* Transacciones: interruptores, línea de tiempo de pasos con su estado y tarjetas ACID. */
+.tx-controls { gap: 14px; }
+.tx-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.switch { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.92rem; color: var(--text); }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch span { position: relative; flex: none; width: 38px; height: 22px; border-radius: 999px; background: var(--line-strong); transition: background 0.2s; }
+.switch span::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.switch input:checked + span { background: var(--neon); }
+.switch input:checked + span::after { transform: translateX(16px); }
+.switch input:focus-visible + span { outline: 2px solid var(--neon); outline-offset: 2px; }
+.tx-timeline { list-style: none; margin: 0; padding: 0 0 0 18px; display: grid; gap: 12px; border-left: 2px dashed var(--line-strong); }
+.tx-step { position: relative; display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: rgb(var(--ink-rgb) / 0.55); animation: rowIn 0.45s var(--ease-out) both; }
+.tx-step::before { content: ''; position: absolute; left: -26px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 3px var(--bg, #000); }
+.tx-step.is-error { border-color: rgb(var(--rose-rgb) / 0.6); }
+.tx-step.is-error::before { background: var(--rose); }
+.tx-step__head { display: flex; align-items: center; gap: 8px; }
+.tx-step__head .icon { flex: none; color: var(--cyan); }
+.tx-step.is-error .tx-step__head .icon { color: var(--rose); }
+.tx-step__head pre { margin: 0; font-size: 0.8rem; white-space: pre-wrap; }
+.tx-step__err { margin: 0; font-size: 0.85rem; color: var(--rose); }
+.tx-step__note { margin: 0; font-size: 0.85rem; color: var(--amber); }
+.tx-mini td.is-changed { background: color-mix(in srgb, var(--amber) 18%, transparent); font-weight: 700; }
+.tx-verdict:empty { display: none; }
+.acid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1020px) { .acid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .acid { grid-template-columns: 1fr; } }
+.acid__letter { font: 400 2.4rem/1 var(--font-display); color: var(--neon); }

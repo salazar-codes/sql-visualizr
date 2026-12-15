@@ -9,6 +9,7 @@
  *  - 'rows':   cada fila de la tabla original se sigue hasta el final (consultas sin agrupar).
  *  - 'groups': después de agrupar, se sigue cada fila del resultado (GROUP BY, agregados o DISTINCT).
  */
+import { t } from '../../i18n/index.js';
 import { splitClauses, buildSelect } from './clauses.js';
 import { tokenize, significant, AGGREGATES } from './tokenizer.js';
 import { splitTopLevel, splitAlias } from './explainer.js';
@@ -53,12 +54,13 @@ export function analyzeQuery(sql) {
   if (parts.distinct) parts.select = parts.select.replace(/^DISTINCT\s+/i, '');
 
   let reason = null;
-  if (!clauses.length || clauses[0].type !== 'SELECT') reason = 'La animación paso a paso funciona con consultas que empiezan con SELECT.';
-  else if (!parts.from) reason = 'Falta la cláusula FROM: ¿de qué tabla salen los datos?';
-  else if (flags.hasJoin || flags.hasComma) reason = 'Esta consulta usa varias tablas. Mírala animada en el módulo JOIN.';
-  else if (flags.hasSubquery) reason = 'Las subconsultas todavía no se animan: abajo ves el resultado.';
-  else if (flags.hasUnion) reason = 'UNION todavía no se anima: abajo ves el resultado.';
-  else if (flags.multipleStatements) reason = 'Escribe una sola consulta a la vez.';
+  let reasonCode = null;
+  if (!clauses.length || clauses[0].type !== 'SELECT') reason = t('sql.pipeline.notSelect');
+  else if (!parts.from) reason = t('sql.pipeline.noFrom');
+  else if (flags.hasJoin || flags.hasComma) { reason = t('sql.pipeline.multiTable'); reasonCode = 'join'; }
+  else if (flags.hasSubquery) reason = t('sql.pipeline.subquery');
+  else if (flags.hasUnion) reason = t('sql.pipeline.union');
+  else if (flags.multipleStatements) reason = t('sql.pipeline.multiple');
 
   const fromToks = significant(tokenize(parts.from));
   const table = fromToks[0]?.value.replaceAll('"', '');
@@ -67,14 +69,14 @@ export function analyzeQuery(sql) {
   const usesAggregate = significant(tokenize(parts.select)).some((t) => t.type === 'fn' && AGGREGATES.has(t.upper));
   const mode = parts.groupBy || usesAggregate || parts.distinct ? 'groups' : 'rows';
 
-  return { statement, clauses, parts, table, ref, mode, supported: !reason, reason };
+  return { statement, clauses, parts, table, ref, mode, supported: !reason, reason, reasonCode };
 }
 
 export function buildPipeline(sql, run) {
   const q = analyzeQuery(sql);
   const finalRes = run(q.statement || sql);
   const result = finalRes.ok ? firstResult(finalRes) : null;
-  const out = { query: q, supported: q.supported, reason: q.reason, error: finalRes.ok ? null : finalRes.error, result, steps: [] };
+  const out = { query: q, supported: q.supported, reason: q.reason, reasonCode: q.reasonCode, error: finalRes.ok ? null : finalRes.error, result, steps: [] };
   if (!q.supported || !finalRes.ok) return out;
 
   const { parts, ref } = q;
@@ -134,7 +136,7 @@ export function buildPipeline(sql, run) {
         const groupOf = new Map(firstResult(res).rows.map(([id, ...key]) => [id, JSON.stringify(key)]));
         const groups = [...new Set(groupOf.values())];
         out.steps.push({
-          kind: 'group', clause: parts.groupBy ? 'GROUP BY' : 'Agregado', target: 'base', groupOf, groups,
+          kind: 'group', clause: parts.groupBy ? 'GROUP BY' : 'AGG', target: 'base', groupOf, groups,
           columns: parts.groupBy ? referencedColumns(parts.groupBy, baseColumns) : [], implicit: !parts.groupBy,
         });
       }

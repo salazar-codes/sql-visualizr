@@ -1,0 +1,36 @@
+/* Preguntas de entrevista: tarjetas desplegables con respuesta, ejemplo y consejo. */
+.iv-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.iv-bar .tabs { margin-bottom: 0; }
+.iv-count { margin: 0; font: 600 0.82rem var(--font-mono); color: var(--text-muted); }
+.iv-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.iv-item[hidden] { display: none; }
+.iv { padding: 0; overflow: hidden; }
+.iv__q {
+  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px;
+  padding: 16px 18px; cursor: pointer; list-style: none;
+}
+.iv__q::-webkit-details-marker { display: none; }
+.iv__n { font: 400 1.4rem var(--font-display); color: var(--neon); }
+.iv.is-seen .iv__n { color: var(--text-faint); }
+.iv__text { font-weight: 600; font-size: 1.02rem; line-height: 1.4; }
+.iv__q .level-tag { margin-left: 0; }
+.iv__toggle { display: inline-flex; align-items: center; gap: 6px; font: 600 0.75rem var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+.iv__toggle .icon { transition: transform 0.25s; }
+.iv__hide, .iv[open] .iv__show { display: none; }
+.iv[open] .iv__hide { display: inline; }
+.iv[open] .iv__toggle .icon { transform: rotate(180deg); }
+.iv[open] .iv__q { border-bottom: 1px solid var(--line); }
+.iv__body { display: grid; gap: 14px; padding: 16px 18px 18px; animation: rowIn 0.35s var(--ease-out) both; }
+.iv__a { margin: 0; line-height: 1.7; color: var(--text-muted); max-width: 78ch; }
+.iv__a b, .iv__a code { color: var(--text); }
+.iv__example { display: grid; gap: 10px; }
+.iv__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.iv__result:empty { display: none; }
+.iv .lab-card__tip { margin: 0; color: var(--text-muted); }
+.iv .lab-card__tip .icon { color: var(--neon); }
+@media (max-width: 720px) {
+  .iv__q { grid-template-columns: auto 1fr; }
+  .iv__q .level-tag, .iv__toggle { grid-column: 2; justify-self: start; }
+}
+.iv-list, .iv-item, .iv, .iv__body, .iv__body > *, .iv__example > * { min-width: 0; }
+.iv__body { grid-template-columns: minmax(0, 1fr); }
