@@ -35,8 +35,10 @@ export async function mount(el, { store, db, datasets, getDataset }) {
     return tr;
   }).filter((tr) => tr.items.length);
   const extras = modules.filter((m) => !m.path && m.route !== '/' && m.nav).sort((a, b) => a.order - b.order);
-  const stepCard = (m, i, numbered) => `
-            <li class="path__step" data-reveal="${i * 80}">
+  // `tramo`: color del paso; `starts`: es el primero de su tramo (lleva la etiqueta del nivel)
+  const stepCard = (m, i, numbered, starts = null, tramo = null) => `
+            <li class="path__step${tramo ? ` tramo tramo--${tramo}` : ''}" data-tramo="${tramo ?? ''}" data-reveal="${i * 80}">
+              ${starts ? `<span class="path__tramo">${t(`home.tramos.${starts}.title`)}</span>` : ''}
               <span class="path__node" aria-hidden="true">${numbered ? i + 1 : icon('dot', { size: 12 })}</span>
               <a class="path__card glass" href="#${m.route}">
                 <span class="path__icon">${icon(m.icon, { size: 22 })}</span>
@@ -84,11 +86,10 @@ export async function mount(el, { store, db, datasets, getDataset }) {
           <span class="eyebrow">${t('home.path.eyebrow')}</span>
           <h2>${t('home.path.title')}</h2>
         </header>
-        ${tramos.map((tr) => `
-        <div class="tramo tramo--${tr.id}">
-          <h3 class="tramo__title" data-reveal><span class="tramo__dot"></span>${t(`home.tramos.${tr.id}.title`)}<small>${t(`home.tramos.${tr.id}.text`)}</small></h3>
-          <ol class="path path--main" start="${tr.start + 1}">${tr.items.map((m, i) => stepCard(m, tr.start + i, true)).join('')}</ol>
-        </div>`).join('')}
+        <ul class="tramo-legend" data-reveal>${tramos.map((tr) => `
+          <li class="tramo tramo--${tr.id}"><span class="tramo__dot"></span><b>${t(`home.tramos.${tr.id}.title`)}</b><small>${t(`home.tramos.${tr.id}.text`)}</small></li>`).join('')}
+        </ul>
+        <ol class="path path--main">${tramos.flatMap((tr) => tr.items.map((m, i) => stepCard(m, tr.start + i, true, i === 0 ? tr.id : null, tr.id))).join('')}</ol>
       </section>
 
       ${extras.length ? `<section class="section section--more">
@@ -144,6 +145,8 @@ export async function mount(el, { store, db, datasets, getDataset }) {
       const last = i === steps.length - 1;
       const rowEnd = pos === cols - 1;
       li.dataset.next = last ? '' : cols === 1 || rowEnd ? 'down' : reversed ? 'left' : 'right';
+      const nextTramo = steps[i + 1]?.dataset.tramo;
+      if (nextTramo) li.style.setProperty('--tramo-next', `var(--tramo-${nextTramo})`);
       if (last) delete li.dataset.next;
     });
   };

@@ -48,7 +48,7 @@ El menú **Aprender** se ordena en tres niveles: **Básico**, **Intermedio** y *
 | Avanzado | **Índices** | La misma búsqueda sin índice (SCAN) y con índice (SEARCH, búsqueda binaria animada), con el plan real de SQLite. |
 | Avanzado | **Transacciones** | BEGIN, COMMIT y ROLLBACK paso a paso, con un error simulado para ver por qué existen, y ACID. |
 | | **Preguntas de entrevista** | 15 preguntas típicas por nivel, con respuesta, qué buscan con ellas y un ejemplo ejecutable con tus datos. |
-| | **Hoja de apuntes** | Lo esencial de SQL en una página, con teoría, glosario y ejemplos del set elegido. Se imprime o se guarda en PDF. |
+| | **Hoja de apuntes** | Lo esencial de SQL en pocas páginas, de lo básico a lo avanzado, con teoría, glosario y ejemplos del set elegido. Se imprime o se guarda en PDF. |
 | Practicar | **Retos** | 11 ejercicios por set (de SELECT a subconsultas, CASE y ventanas), con comprobación automática, panel de tablas, pistas y solución. |
 | Practicar | **SQL libre** | Editor sin guía, con resultado, explicación, historial y link para compartir la consulta. |
 | | **Mi progreso** | Porcentaje total, avance por sección e insignias. Lo avanzado es opcional y no cuenta para el total. |

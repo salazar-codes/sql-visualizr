@@ -2,7 +2,7 @@
 export default {
   eyebrow: 'Learn',
   title: 'Cheat sheet',
-  lead: 'The SQL essentials on a single page. Print it or save it as a PDF and keep it handy while you practice.',
+  lead: 'The SQL essentials, from basics to advanced, in a few pages. Print it or save it as a PDF and keep it handy while you practice.',
   print: 'Print or save as PDF',
   printHint: 'In the print dialog choose “Save as PDF” if you prefer a file.',
   example: 'Example',
@@ -15,6 +15,7 @@ export default {
       'A <b>relational database</b> stores information in <b>tables</b>. Each table describes a single kind of thing; each <b>row</b> is one concrete thing and each <b>column</b> is a fact every row has.',
       'Tables are connected with <b>keys</b>: the <b>primary key</b> identifies each row and the <b>foreign key</b> points to a row in another table. That way nothing is repeated and everything can be combined with JOIN.',
       '<b>SQL</b> is the language for asking the database questions. You say <i>what</i> you want (columns, filters, order) and the database decides <i>how</i> to find it. That is why the order you write it in is not the order it runs in.',
+      'Besides reading, SQL <b>changes</b> data (INSERT, UPDATE, DELETE) and <b>creates</b> tables with rules that stop bad data. <b>Transactions</b> group changes so either all of them are saved or none, and <b>indexes</b> keep searches from reading the whole table.',
     ],
   },
   glossary: {
@@ -32,6 +33,13 @@ export default {
       ['Cartesian product', 'Combining every row with all rows of another table (JOIN without ON).'],
       ['SQLite', 'A small database engine that lives in a file; here it runs in your browser.'],
       ['Syntax', 'The writing rules of the language: order, commas, quotes.'],
+      ['Constraint', 'A column rule that SQLite enforces: NOT NULL, UNIQUE, CHECK…'],
+      ['Normalization', 'Splitting data into tables so each piece is stored only once.'],
+      ['Subquery', 'A query inside another, in parentheses.'],
+      ['CTE (WITH)', 'A named intermediate result, used like a table.'],
+      ['Window function', 'Computes something per group without merging rows: RANK() OVER (…).'],
+      ['Index', 'A sorted structure to find rows without reading the whole table.'],
+      ['Transaction', 'Changes that are saved all together (COMMIT) or not at all (ROLLBACK).'],
     ],
   },
   sections: [
