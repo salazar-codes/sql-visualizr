@@ -1,7 +1,7 @@
 {
   "name": "sql-modern-visualizr",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "description": "Aprende SQL de forma visual, en español, con SQLite en el navegador.",
   "scripts": {

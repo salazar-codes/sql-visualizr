@@ -281,7 +281,7 @@ details[open] > summary.schema-panel__head::after { content: '−'; }
 .schema-panel__col:hover { color: var(--neon); border-color: rgb(var(--neon-rgb) / 0.5); }
 
 /* En temas claros los acentos de los sets (pensados para fondo negro) se oscurecen para leerse */
-:root[data-theme='claro'] .dataset-card, :root[data-theme='papel'] .dataset-card { --accent-ink: color-mix(in srgb, var(--accent) 55%, #000); }
+:root[data-theme='claro'] .dataset-card { --accent-ink: color-mix(in srgb, var(--accent) 55%, #000); }
 
 /* Tabla compacta (inicio, errores comunes) y bloque de código */
 .mini-table {

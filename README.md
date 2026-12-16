@@ -24,7 +24,7 @@
 
 Una web para aprender **SQL y bases de datos relacionales viendo lo que pasa**: escribes una consulta y miras cómo las filas se filtran, se ordenan, se agrupan y se unen en vivo, con **SQLite real dentro del navegador**. Va desde «qué es una tabla» hasta índices y transacciones, ordenado por niveles para que nadie se abrume, con retos, preguntas de entrevista y una hoja de apuntes para imprimir.
 
-> Vite + sql.js (SQLite en WebAssembly) + Three.js · español e inglés · 3 temas · responsive · sin servidor ni cuentas · respeta `prefers-reduced-motion`
+> Vite + sql.js (SQLite en WebAssembly) + Three.js · español e inglés · tema oscuro y claro · responsive · sin servidor ni cuentas · respeta `prefers-reduced-motion`
 
 _English summary at the bottom._
 
@@ -53,7 +53,7 @@ El menú **Aprender** se ordena en tres niveles: **Básico**, **Intermedio** y *
 | Practicar | **SQL libre** | Editor sin guía, con resultado, explicación, historial y link para compartir la consulta. |
 | | **Mi progreso** | Porcentaje total, avance por sección e insignias. Lo avanzado es opcional y no cuenta para el total. |
 
-Extras: **4 sets de datos** para elegir (Películas, Pokémon, Canciones y Tienda), **3 temas** (Oscuro, Papel y Claro), **español e inglés**, y una **copia de práctica** de los datos para los módulos que modifican filas, con un botón para restaurarla. Todo se guarda solo en tu navegador.
+Extras: **4 sets de datos** para elegir (Películas, Pokémon, Canciones y Tienda), **2 temas** (Oscuro y Claro, en tono crema), **español e inglés**, y una **copia de práctica** de los datos para los módulos que modifican filas, con un botón para restaurarla. Todo se guarda solo en tu navegador.
 
 ## Crea tu copia paso a paso
 
@@ -156,7 +156,7 @@ Cada sección se carga sola cuando la abres y solo depende de `ui/` y `core/`. P
 - SQLite (~690 kB de WebAssembly) se descarga una vez y queda en caché.
 - Fuentes autoalojadas con `@fontsource`, sin llamadas a Google Fonts.
 
-**Accesibilidad**: navegación con teclado (Ctrl/Cmd + Enter ejecuta en el editor), `aria-live` en resultados y avisos, menús que se cierran con Esc, contraste revisado en los 3 temas, estados que no dependen solo del color (filas tachadas, `NULL` visible) y animaciones reducidas si el sistema lo pide.
+**Accesibilidad**: navegación con teclado (Ctrl/Cmd + Enter ejecuta en el editor), `aria-live` en resultados y avisos, menús que se cierran con Esc, contraste revisado en los dos temas, estados que no dependen solo del color (filas tachadas, `NULL` visible) y animaciones reducidas si el sistema lo pide.
 
 ---
 
@@ -195,6 +195,6 @@ Sin librerías externas también se usan:
 
 ## English
 
-SQLV is a free site to learn SQL and relational databases by watching what happens: type a query and see rows get filtered, sorted, grouped and joined live, with real SQLite running in the browser (sql.js). It goes from “what is a table” to indexes and transactions, organized into Basic, Intermediate and Advanced (optional) levels, plus challenges, interview questions, a printable cheat sheet and progress tracking. It has 4 datasets, 3 themes, and Spanish and English. Run `npm install && npm run dev`. Every push to `master` runs the tests and deploys to GitHub Pages through `.github/workflows/deploy.yml`.
+SQLV is a free site to learn SQL and relational databases by watching what happens: type a query and see rows get filtered, sorted, grouped and joined live, with real SQLite running in the browser (sql.js). It goes from “what is a table” to indexes and transactions, organized into Basic, Intermediate and Advanced (optional) levels, plus challenges, interview questions, a printable cheat sheet and progress tracking. It has 4 datasets, dark and light themes, and Spanish and English. Run `npm install && npm run dev`. Every push to `master` runs the tests and deploys to GitHub Pages through `.github/workflows/deploy.yml`.
 
 The code is MIT-licensed. This is an educational, non-commercial project. Sample data is approximate, and third-party names are used only as example data.

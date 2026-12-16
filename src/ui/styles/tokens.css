@@ -65,7 +65,7 @@
 
   /* constantes que NO cambian con el tema */
   --on-accent: #0c0c0e;     /* texto sobre fondos de acento (fucsia, ácido, cian…) */
-  --paper-ink: #0c0c0e;     /* tinta de la sección «papel» del inicio */
+  --paper-ink: #0c0c0e;     /* tinta de la sección clara del inicio */
   --paper: #ecebe6;
   --chalk-hover: #ffffff;
   --vignette: rgb(0 0 0 / 0.6);
@@ -79,11 +79,11 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ---------- Temas claros ----------------------------------------------------
+/* ---------- Tema claro ----------------------------------------------------
  * Los pares «tiza sobre concreto» se invierten: --sand-* pasa a ser tinta oscura y
- * --forest-* pasa a ser papel. Así los componentes no necesitan saber del tema.
+ * --forest-* pasa a ser el fondo crema. Así los componentes no necesitan saber del tema.
  */
-:root[data-theme='claro'], :root[data-theme='papel'] {
+:root[data-theme='claro'] {
   color-scheme: light;
   --neon: #d61c78;  --neon-rgb: 214 28 120;
   --amber: #9a6700; --amber-rgb: 154 103 0;
@@ -96,22 +96,14 @@
   --chalk-hover: #2b2a2f;
   --vignette: transparent;
 }
-:root[data-theme='claro'], :root[data-theme='papel'] {
+:root[data-theme='claro'] {
   /* en fondo claro los sprays se oscurecen para que se lean como texto y como línea */
   --sp-fuchsia: #c2306f; --sp-chalk: #55534a; --sp-acid: #9a6700; --sp-cyan: #13807a; --sp-violet: #6d4fd6;
   --sp-orange: #c9443a; --sp-bubblegum: #a8407a; --sp-lime: #3f7f3a; --sp-concrete: #6b6b73;
 }
 :root[data-theme='claro'] {
-  /* Claro: blanco limpio y grises neutros (sin tinte crema, para distinguirlo de Papel) */
-  --forest-950: #ffffff; --forest-900: #f7f7f8; --forest-800: #eeeef1; --forest-700: #e4e4e9; --forest-600: #d4d4db; --forest-500: #b9b9c3;
-  --ink-rgb: 255 255 255; --wall-rgb: 243 243 246;
-  --sand-100: #17161a; --sand-200: #3b3a40; --sand-rgb: 20 19 23;
-  --text: #141317;
-  --paper: #ececf0;
-}
-:root[data-theme='papel'] {
-  /* Papel: hoja amarillenta, como los temas cálidos de los editores (tipo Solarized Light).
-     Bien distinto del Claro: fondo amarillo papel, tinta café oscuro y acentos apagados. */
+  /* Claro: hoja amarillenta, como los temas cálidos de los editores (tipo Solarized Light):
+     fondo crema, tinta café oscuro y acentos apagados. */
   --forest-950: #fdf6e3; --forest-900: #f3e9cc; --forest-800: #eadcb7; --forest-700: #e0d0a3; --forest-600: #d1bd8a; --forest-500: #b9a26b;
   --ink-rgb: 253 246 227; --wall-rgb: 238 226 190;
   --sand-100: #3b3323; --sand-200: #5c523b; --sand-rgb: 59 51 35;

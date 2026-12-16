@@ -17,7 +17,7 @@ export default {
     data: 'Data',
     theme: ({ label }) => `Theme: ${label}. Change theme`,
     themeTitle: ({ label }) => `${label} theme (tap to change)`,
-    themes: { oscuro: 'Dark', papel: 'Paper', claro: 'Light' },
+    themes: { oscuro: 'Dark', claro: 'Light' },
     language: 'Language',
     switchLang: 'Cambiar a español',
     github: 'Code on GitHub',

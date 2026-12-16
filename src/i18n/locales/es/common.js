@@ -17,7 +17,7 @@ export default {
     data: 'Datos',
     theme: ({ label }) => `Tema: ${label}. Cambiar tema`,
     themeTitle: ({ label }) => `Tema ${label.toLowerCase()} (toca para cambiar)`,
-    themes: { oscuro: 'Oscuro', papel: 'Papel', claro: 'Claro' },
+    themes: { oscuro: 'Oscuro', claro: 'Claro' },
     language: 'Idioma',
     switchLang: 'Switch to English',
     github: 'Código en GitHub',

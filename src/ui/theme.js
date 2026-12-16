@@ -1,17 +1,18 @@
 /**
- * Temas de color: oscuro (pared de noche), papel (crema, estilo editor) y claro.
+ * Temas de color: oscuro (pared de noche) y claro (crema, estilo editor).
  * El tema vive en <html data-theme="…">; los colores están en styles/tokens.css.
  * index.html aplica el tema guardado antes de pintar, para que no haya parpadeo.
  */
 export const THEMES = [
   { id: 'oscuro', label: 'Oscuro', icon: 'moon', meta: '#0c0c0e' },
-  { id: 'papel', label: 'Papel', icon: 'contrast', meta: '#f3e9cc' },
-  { id: 'claro', label: 'Claro', icon: 'sun', meta: '#f7f7f8' },
+  { id: 'claro', label: 'Claro', icon: 'sun', meta: '#f3e9cc' },
 ];
 
 export function createTheme(storage) {
   const prefersLight = () => matchMedia?.('(prefers-color-scheme: light)').matches;
-  let current = (storage.get('theme') === 'medio' ? 'papel' : storage.get('theme')) ?? (prefersLight() ? 'claro' : 'oscuro');
+  // «medio» y «papel» eran temas de versiones anteriores: ahora son el claro
+  const saved = storage.get('theme');
+  let current = (saved === 'medio' || saved === 'papel' ? 'claro' : saved) ?? (prefersLight() ? 'claro' : 'oscuro');
   const listeners = new Set();
 
   function apply(id) {

@@ -8,7 +8,7 @@
   max-width: var(--page-max); margin: 0 auto;
   padding: 40px var(--gutter) 90px;
 }
-:root[data-theme='claro'] .hero__canvas, :root[data-theme='papel'] .hero__canvas {
+:root[data-theme='claro'] .hero__canvas {
   /* la cinta se dibuja con mezcla aditiva (luz sobre negro): en temas claros se invierte a tinta */
   filter: invert(1) hue-rotate(180deg); opacity: 0.8;
 }
@@ -90,7 +90,7 @@
 }
 .section__head { max-width: 680px; margin-bottom: 36px; }
 .section--band { isolation: isolate; }
-:root[data-theme='claro'] .section--band::before, :root[data-theme='papel'] .section--band::before { opacity: 0.45; }
+:root[data-theme='claro'] .section--band::before { opacity: 0.45; }
 /* Banda de ancho completo teñida con el color del set de datos elegido (cambia al elegir otro) */
 .section--band::before {
   content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
@@ -300,5 +300,5 @@
   padding: 2px 10px; border-radius: 999px; background: var(--bg); border: 1.5px solid var(--tramo);
   font: italic 400 0.85rem var(--font-display); text-transform: uppercase; letter-spacing: 0.05em; color: var(--tramo); white-space: nowrap;
 }
-:root:not([data-theme='papel']):not([data-theme='claro']) :is(.tramo--intermediate, .tramo--advanced, .tramo--practice) { --node-ink: #14110c; }
-:root[data-theme='papel'] .tramo, :root[data-theme='claro'] .tramo { --node-ink: #fff; }
+:root:not([data-theme='claro']) :is(.tramo--intermediate, .tramo--advanced, .tramo--practice) { --node-ink: #14110c; }
+:root[data-theme='claro'] .tramo { --node-ink: #fff; }
