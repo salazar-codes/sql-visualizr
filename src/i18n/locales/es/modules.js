@@ -14,6 +14,6 @@ export default {
   entrevista: { title: 'Preguntas de entrevista', nav: 'Entrevista', summary: 'Las preguntas de SQL más comunes en entrevistas, con su respuesta y un ejemplo con tus datos.' },
   retos: { title: 'Retos', summary: 'Te mostramos un resultado: escribe la consulta que lo devuelve.' },
   libre: { title: 'SQL libre', summary: 'Un editor sin guía para probar lo que quieras y compartir tu consulta con un link.' },
-  apuntes: { title: 'Hoja de apuntes', nav: 'Apuntes', summary: 'Todo lo esencial de SQL en una página, lista para imprimir o guardar en PDF.' },
+  apuntes: { title: 'Hoja de apuntes', nav: 'Apuntes', summary: 'Todo lo esencial de SQL en pocas páginas, lista para imprimir o guardar en PDF.' },
   progreso: { title: 'Mi progreso', nav: 'Progreso', summary: 'Qué viste, qué practicaste y las insignias que ganaste.' },
 };

@@ -204,7 +204,7 @@
 
 /* «Aprender» por niveles: tres columnas en escritorio, una lista con títulos en móvil */
 .navgroup--levels .popover { width: min(980px, calc(100vw - 32px)); }
-.topnav .navgroup--levels .popover { position: fixed; top: calc(var(--topbar-h) + 4px); left: 50%; transform: translateX(-50%); animation: none; }
+.topnav .navgroup--levels .popover { left: 0; width: min(980px, calc(100vw - 280px)); } /* bajo el botón, como «Practicar» */
 .popover__levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .popover__level { display: grid; align-content: start; gap: 2px; padding: 4px; border-radius: 12px; }
 .popover__level + .popover__level { border-left: 1px solid var(--line); }

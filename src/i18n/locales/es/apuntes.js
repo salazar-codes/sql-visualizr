@@ -5,7 +5,7 @@
 export default {
   eyebrow: 'Aprender',
   title: 'Hoja de apuntes',
-  lead: 'Lo esencial de SQL en una sola página. Imprímela o guárdala como PDF y tenla a mano mientras practicas.',
+  lead: 'Lo esencial de SQL, de lo básico a lo avanzado, en pocas páginas. Imprímela o guárdala como PDF y tenla a mano mientras practicas.',
   print: 'Imprimir o guardar PDF',
   printHint: 'En el diálogo de impresión elige «Guardar como PDF» si prefieres el archivo.',
   example: 'Ejemplo',
@@ -18,6 +18,7 @@ export default {
       'Una <b>base de datos relacional</b> guarda la información en <b>tablas</b>. Cada tabla describe un solo tipo de cosa; cada <b>fila</b> es una cosa concreta y cada <b>columna</b> es un dato que tienen todas.',
       'Las tablas se conectan con <b>llaves</b>: la <b>llave primaria</b> identifica cada fila y la <b>llave foránea</b> apunta a una fila de otra tabla. Así nada se repite y todo se puede unir con JOIN.',
       '<b>SQL</b> es el idioma para preguntarle cosas a la base. Tú dices <i>qué</i> quieres (columnas, filtros, orden) y la base decide <i>cómo</i> buscarlo. Por eso el orden en que la escribes no es el orden en que se ejecuta.',
+      'Además de leer, SQL <b>cambia</b> datos (INSERT, UPDATE, DELETE) y <b>crea</b> tablas con reglas que frenan los datos malos. Las <b>transacciones</b> agrupan cambios para que se guarden todos o ninguno, y los <b>índices</b> hacen que las búsquedas no lean la tabla entera.',
     ],
   },
   glossary: {
@@ -35,6 +36,13 @@ export default {
       ['Producto cartesiano', 'Combinar cada fila con todas las de otra tabla (JOIN sin ON).'],
       ['SQLite', 'Motor de base de datos pequeño que vive en un archivo; aquí corre en tu navegador.'],
       ['Sintaxis', 'Las reglas de escritura del idioma: orden, comas, comillas.'],
+      ['Restricción (constraint)', 'Regla de una columna que SQLite hace cumplir: NOT NULL, UNIQUE, CHECK…'],
+      ['Normalización', 'Repartir los datos en tablas para que cada dato se guarde una sola vez.'],
+      ['Subconsulta', 'Una consulta dentro de otra, entre paréntesis.'],
+      ['CTE (WITH)', 'Un resultado intermedio con nombre, que se usa como una tabla.'],
+      ['Función de ventana', 'Calcula algo por grupo sin juntar las filas: RANK() OVER (…).'],
+      ['Índice', 'Estructura ordenada para encontrar filas sin leer toda la tabla.'],
+      ['Transacción', 'Cambios que se guardan todos (COMMIT) o ninguno (ROLLBACK).'],
     ],
   },
   sections: [

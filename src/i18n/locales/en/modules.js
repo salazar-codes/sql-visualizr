@@ -14,6 +14,6 @@ export default {
   entrevista: { title: 'Interview questions', nav: 'Interview', summary: 'The most common SQL interview questions, with their answer and an example with your data.' },
   retos: { title: 'Challenges', summary: 'We show you a result: write the query that returns it.' },
   libre: { title: 'Free SQL', summary: 'An unguided editor to try anything you want and share your query with a link.' },
-  apuntes: { title: 'Cheat sheet', nav: 'Cheat sheet', summary: 'All the SQL essentials on one page, ready to print or save as PDF.' },
+  apuntes: { title: 'Cheat sheet', nav: 'Cheat sheet', summary: 'All the SQL essentials in a few pages, ready to print or save as PDF.' },
   progreso: { title: 'My progress', nav: 'Progress', summary: 'What you saw, what you practiced and the badges you earned.' },
 };
