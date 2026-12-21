@@ -2,9 +2,10 @@
  * Punto de composición: aquí (y solo aquí) se conectan las piezas.
  * Las vistas reciben sus dependencias por `ctx`, nunca importan singletons.
  */
-import '@fontsource-variable/archivo';
-import '@fontsource/anton';
-import '@fontsource/permanent-marker';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource/patrick-hand';
 import '@fontsource-variable/jetbrains-mono';
 import './ui/styles/index.css';
 
@@ -12,6 +13,7 @@ import { createStore } from './app/store.js';
 import { createRouter } from './app/router.js';
 import { createShell } from './ui/components/shell.js';
 import { createTheme } from './ui/theme.js';
+import { setupScrollHints } from './ui/effects/scrollHints.js';
 import { modules } from './modules/index.js';
 import { datasets, defaultDatasetId, getDataset } from './data/datasets/index.js';
 import { createSqlEngine } from './infra/db/sqlEngine.js';
@@ -87,3 +89,4 @@ const router = createRouter({
 
 syncDatabase();
 router.start();
+setupScrollHints(document.getElementById('app'));

@@ -2,6 +2,7 @@
 export default {
   chip: 'SQLite real, dentro de tu navegador',
   title1: 'Aprende SQL',
+  sticker: '¡Gratis y sin instalar nada!',
   title2: 'viéndolo',
   lead: 'Escribe una consulta y mira cómo las filas se filtran, se ordenan, se agrupan y se unen en vivo. Todo explicado paso a paso, con datos que sí dan ganas de consultar.',
   start: 'Empezar la ruta',

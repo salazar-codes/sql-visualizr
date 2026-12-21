@@ -12,7 +12,6 @@ import { setupParallax } from '../../ui/effects/parallax.js';
 import { setupGlassPointer } from '../../ui/effects/glassPointer.js';
 import { modules } from '../index.js';
 import { EXECUTION_ORDER } from './executionOrder.js';
-import { splatSvg } from '../../ui/effects/spray.js';
 import { relationsOf } from '../../core/dataset/schema.js';
 import { t } from '../../i18n/index.js';
 
@@ -50,26 +49,24 @@ export async function mount(el, { store, db, datasets, getDataset }) {
   el.innerHTML = `
     <div class="home">
       <section class="hero">
-        <canvas class="hero__canvas" aria-hidden="true"></canvas>
-        <div class="hero__paint" aria-hidden="true">
-          <div class="hero__splat" data-parallax="0.12">${splatSvg({ seed: 42, size: 560, drips: 6, droplets: 60 })}</div>
-        </div>
-        <div class="hero__fade" aria-hidden="true"></div>
-        <div class="hero__content">
-          <span class="chip chip--neon" data-reveal>${icon('database', { size: 14 })} ${t('home.chip')}</span>
-          <h1 class="hero__title" data-reveal><span>${t('home.title1')}</span> <em>${t('home.title2')}</em></h1>
-          <p class="hero__lead" data-reveal>${t('home.lead')}</p>
-          <div class="hero__ctas" data-reveal>
-            <a class="btn btn--primary" href="#${path[0]?.route ?? '/'}">${t('home.start')} ${icon('arrow', { size: 18 })}</a>
-            <a class="btn btn--ghost" href="#/consultas">${t('home.direct')}</a>
+        <div class="hero__card">
+          <canvas class="hero__canvas" aria-hidden="true"></canvas>
+          <div class="hero__content">
+            <span class="hero__pill" data-reveal>${icon('database', { size: 14 })} ${t('home.chip')}</span>
+            <h1 class="hero__title" data-reveal><span>${t('home.title1')}</span> <em>${t('home.title2')}</em></h1>
+            <p class="hero__lead" data-reveal>${t('home.lead')}</p>
+            <div class="hero__ctas" data-reveal>
+              <a class="btn btn--light" href="#${path[0]?.route ?? '/'}">${t('home.start')} ${icon('arrow', { size: 18 })}</a>
+              <a class="btn btn--outline" href="#/consultas">${icon('terminal', { size: 18 })} ${t('home.direct')}</a>
+            </div>
           </div>
+          <aside class="hero__query" data-reveal="200" aria-label="${t('home.sampleQuery')}">
+            <div class="query-card__bar"><i></i><i></i><i></i><span class="query-card__name"></span></div>
+            <pre class="query-card__sql"></pre>
+            <div class="query-card__result"></div>
+          </aside>
+          <span class="sticker hero__sticker" aria-hidden="true">${t('home.sticker')}</span>
         </div>
-        <aside class="hero__query glass" data-reveal="200" aria-label="${t('home.sampleQuery')}">
-          <div class="query-card__bar"><i></i><i></i><i></i><span class="query-card__name"></span></div>
-          <pre class="query-card__sql"></pre>
-          <div class="query-card__result"></div>
-        </aside>
-        <a class="hero__scroll" href="#datos" aria-label="${t('home.scrollDown')}"><span></span></a>
       </section>
 
       <section class="section section--band" id="datos">
@@ -101,7 +98,7 @@ export async function mount(el, { store, db, datasets, getDataset }) {
       </section>` : ''}
 
       <section class="section section--order section--light">
-        <div class="section__bg" data-parallax="-0.12" aria-hidden="true"><span class="orb orb--c"></span></div>
+        <span class="washi washi--a" data-parallax="-0.06" aria-hidden="true"></span>
         <header class="section__head" data-reveal>
           <span class="eyebrow">${t('home.xorder.eyebrow')}</span>
           <h2>${t('home.xorder.title')}</h2>
@@ -213,7 +210,7 @@ export async function mount(el, { store, db, datasets, getDataset }) {
   const canvas = el.querySelector('.hero__canvas');
   const [{ createHero3D, wordsFromDataset: toWords }] = await Promise.all([
     import('./hero3d.js'),
-    Promise.all(['64px Anton', '54px "Permanent Marker"', '48px "JetBrains Mono Variable"'].map((f) => document.fonts?.load(f))).catch(() => {}),
+    Promise.all(['italic 500 58px "Fraunces Variable"', '54px "Patrick Hand"', '600 48px "JetBrains Mono Variable"'].map((f) => document.fonts?.load(f))).catch(() => {}),
   ]);
   wordsFromDataset = toWords;
   if (el.contains(canvas)) {

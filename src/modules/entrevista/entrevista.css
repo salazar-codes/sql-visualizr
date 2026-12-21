@@ -10,7 +10,7 @@
   padding: 16px 18px; cursor: pointer; list-style: none;
 }
 .iv__q::-webkit-details-marker { display: none; }
-.iv__n { font: 400 1.4rem var(--font-display); color: var(--neon); }
+.iv__n { font: 600 1.4rem var(--font-display); color: var(--neon); }
 .iv.is-seen .iv__n { color: var(--text-faint); }
 .iv__text { font-weight: 600; font-size: 1.02rem; line-height: 1.4; }
 .iv__q .level-tag { margin-left: 0; }

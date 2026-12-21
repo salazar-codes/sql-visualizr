@@ -32,7 +32,7 @@ function concepts(child, parent, rel, sample) {
   };
   return META.map((m) => {
     const k = `intro.concepts.${m.id}`;
-    return { ...m, name: t(`${k}.name`), text: t(`${k}.text`, v), more: t(`${k}.more`, v), highlight: t(`${k}.highlight`), sql: m.sql(v), column: m.id === 'columna' ? numCol : undefined };
+    return { ...m, name: t(`${k}.name`), text: t(`${k}.text`, v), more: t(`${k}.more`, v), points: t(`${k}.points`, v), mistake: t(`${k}.mistake`, v), sqlNote: t(`${k}.sqlNote`, v), highlight: t(`${k}.highlight`), sql: m.sql(v), column: m.id === 'columna' ? numCol : undefined };
   });
 }
 
@@ -99,10 +99,21 @@ export function mount(el, { store, getDataset, navigate, progress }) {
         <div class="concept-card glass" role="tabpanel">
           <span class="concept-card__step">${t('intro.step', { n: idx + 1, total: list.length })}</span>
           <h2 class="concept-card__title">${icon(concept.icon, { size: 22 })}${concept.name}</h2>
-          <p>${concept.text}</p>
-          <p class="concept-card__more">${concept.more}</p>
+          <p class="concept-card__lead">${concept.text}</p>
+          <div class="concept-card__grid">
+            <aside class="concept-note concept-note--analogy">
+              <h3>${icon('bulb', { size: 18 })} ${t('intro.labels.analogy')}</h3>
+              <p>${concept.more}</p>
+            </aside>
+            <div class="concept-note concept-note--points">
+              <h3>${icon('check', { size: 18 })} ${t('intro.labels.points')}</h3>
+              <ul>${(Array.isArray(concept.points) ? concept.points : []).map((p) => `<li>${p}</li>`).join('')}</ul>
+            </div>
+          </div>
+          <p class="concept-note concept-note--mistake"><b>${icon('x', { size: 16 })} ${t('intro.labels.mistake')}:</b> ${concept.mistake}</p>
           <div class="try">
-            <span class="try__label">SQL</span>
+            <span class="try__label">${t('intro.labels.sql')}</span>
+            <p class="try__note">${concept.sqlNote}</p>
             <pre class="try__code">${highlightSql(concept.sql)}</pre>
             <button type="button" class="btn btn--primary btn--sm try__btn" data-try>${t('common.actions.tryInQueries')} ${icon('arrow', { size: 16 })}</button>
           </div>

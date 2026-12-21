@@ -24,4 +24,4 @@
 .acid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 1020px) { .acid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .acid { grid-template-columns: 1fr; } }
-.acid__letter { font: 400 2.4rem/1 var(--font-display); color: var(--neon); }
+.acid__letter { font: 600 2.4rem/1 var(--font-display); color: var(--neon); }

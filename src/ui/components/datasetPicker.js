@@ -9,8 +9,18 @@ import { icon } from '../icons.js';
 import { t, tx } from '../../i18n/index.js';
 import { createPopover } from './popover.js';
 
-const card = (d) => `
+// Garabatos decorativos para las tarjetas (como las portadas de cursos del dashboard de inspiración)
+const DOODLES = [
+  '<path d="M-10 40c30-30 70-28 90 0s60 30 90-6"/><path d="M-10 58c30-30 70-28 90 0s60 30 90-6"/><path d="M150 10l12 12M162 10l-12 12"/>',
+  '<circle cx="160" cy="30" r="26"/><circle cx="160" cy="30" r="15"/><path d="M10 70c12-14 24 14 36 0s24 14 36 0 24 14 36 0"/>',
+  '<path d="M20 20l14 14M34 20L20 34"/><path d="M60 80c0-40 40-60 70-40s30 50 70 30"/><circle cx="170" cy="22" r="4"/><circle cx="150" cy="12" r="3"/>',
+  '<path d="M140 0c-10 20 10 30 0 50s10 30 0 50"/><path d="M160 0c-10 20 10 30 0 50s10 30 0 50"/><path d="M10 26h30M10 40h18"/>',
+];
+const doodle = (i) => `<svg class="dataset-card__doodle" viewBox="0 0 200 100" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">${DOODLES[i % DOODLES.length]}</svg>`;
+
+const card = (d, i) => `
   <button type="button" role="radio" class="dataset-card glass" data-id="${d.id}" style="--accent:${d.accent}">
+    ${doodle(i)}
     <span class="dataset-card__icon">${icon(d.icon, { size: 28 })}</span>
     <span class="dataset-card__name">${escapeHtml(tx(d.name))}</span>
     <span class="dataset-card__tag">${escapeHtml(tx(d.tagline))}</span>

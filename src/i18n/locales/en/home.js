@@ -2,6 +2,7 @@
 export default {
   chip: 'Real SQLite, right in your browser',
   title1: 'Learn SQL',
+  sticker: 'Free, nothing to install!',
   title2: 'by seeing it',
   lead: 'Write a query and watch rows get filtered, sorted, grouped and joined live. Everything explained step by step, with data you actually want to query.',
   start: 'Start the path',

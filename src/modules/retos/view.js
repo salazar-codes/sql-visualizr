@@ -106,7 +106,7 @@ export function mount(el, { store, db, getDataset, challengesFor, storage, progr
     } else {
       const res = mine.results.at(-1);
       const verdict = compareResults(res, db.query(ch.solution).results[0], { ordered: usesOrderBy(ch.solution) });
-      fb.innerHTML = `<div class="feedback ${verdict.ok ? 'feedback--good' : 'feedback--bad'}">${verdict.ok ? `<span class="feedback__tag">${t('retos.good')}</span>` : ''}${escapeHtml(verdict.message)}</div>`;
+      fb.innerHTML = `<div class="feedback ${verdict.ok ? 'feedback--good' : 'feedback--bad'}">${verdict.ok ? `<span class="sticker feedback__sticker">${t('retos.good')}</span>` : ''}${escapeHtml(verdict.message)}</div>`;
       mainEl.querySelector('.reto__mine').innerHTML = res ? `<h3 class="reto__label">${t('retos.mine')}</h3>${renderResult(res, { sql })}` : '';
       if (verdict.ok) {
         markSolved(ch.id);

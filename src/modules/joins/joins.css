@@ -5,26 +5,41 @@
 .joins[data-join='FULL'], .join-type[data-type='FULL'] { --jc: var(--violet); }
 .joins[data-join='INNER'], .join-type[data-type='INNER'] { --jc: var(--neon); }
 .join-board .connector__line, .join-board .connector__glow { stroke: var(--jc); }
-.join-board .connector__dot { fill: var(--jc); filter: drop-shadow(0 0 4px var(--jc)); }
-.join-table { border-radius: 12px; }
+.join-board .connector__dot { fill: var(--jc); }
+.join-table { border-radius: 16px; }
 /* la tabla se recorta con las mismas esquinas que el marco, así no asoman esquinas cuadradas */
-.join-table .data-table { clip-path: inset(0 round 12px); }
-.join-side.is-mandatory .table-wrap { box-shadow: 0 0 0 2px var(--jc), 0 0 28px -10px var(--jc); }
+.join-table .data-table { clip-path: inset(0 round 16px); }
+.join-side.is-mandatory .table-wrap { box-shadow: 0 0 0 2.5px var(--jc), 0 14px 28px -18px var(--jc); }
 .must {
-  margin-left: auto; padding: 2px 8px; border-radius: 3px; font: 700 0.68rem var(--font-mono); letter-spacing: 0.04em;
-  color: var(--on-accent); background: var(--jc);
+  margin-left: auto; padding: 2px 10px; border-radius: 999px; font: 400 0.95rem var(--font-hand); letter-spacing: 0.02em; transform: rotate(-2deg);
+  color: var(--jc); background: color-mix(in srgb, var(--jc) 14%, transparent); border: 1px solid color-mix(in srgb, var(--jc) 45%, transparent);
 }
 .join-type__label { transition: color 0.25s; }
 
 .join-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
 .join-type {
-  display: grid; justify-items: center; gap: 6px; padding: 16px 12px 14px; cursor: pointer; border: 0;
-  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s;
+  position: relative; overflow: hidden;
+  display: grid; justify-items: center; gap: 6px; padding: 16px 12px 20px; cursor: pointer; border: 0;
+  border-radius: 22px !important;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s, background 0.3s;
 }
+/* barra de color al pie, como la barra de progreso de las tarjetas de curso */
+.join-type::after {
+  content: ''; position: absolute; left: 22%; right: 22%; bottom: 10px; height: 4px; border-radius: 99px;
+  background: var(--jc); opacity: 0.35; transform: scaleX(0.4); transition: transform 0.35s var(--ease-out), opacity 0.35s;
+}
+.join-type[aria-checked='true']::after { opacity: 1; transform: none; }
 .join-type:hover { transform: translateY(-3px); }
-.join-type[aria-checked='true'] { box-shadow: inset 0 0 0 1.5px var(--jc), 0 0 34px -10px var(--jc), var(--shadow); }
+.join-type[aria-checked='true'] {
+  /* el tipo elegido: fondo suave del color del JOIN y un borde de ese color (igual en claro y oscuro) */
+  background: linear-gradient(160deg, color-mix(in srgb, var(--jc) 14%, var(--stage)), color-mix(in srgb, var(--jc) 5%, var(--stage))) !important;
+  box-shadow: inset 0 0 0 1.5px var(--jc), 0 16px 30px -22px var(--jc) !important;
+}
+:root[data-tone='dark'] .join-type[aria-checked='true'] { background: linear-gradient(160deg, #22365c, #16264a) !important; box-shadow: inset 0 0 0 1.5px var(--jc), var(--shadow) !important; }
+.join-type[aria-checked='true'] { --jc-ink: var(--jc); }
+:root[data-tone='dark'] .join-type[aria-checked='true'] { --jc-ink: color-mix(in srgb, var(--jc) 55%, #fff); }
+.join-type[aria-checked='true'] .join-type__label { color: var(--jc-ink); }
 .join-type__label { font: 700 0.95rem var(--font-mono); }
-.join-type[aria-checked='true'] .join-type__label { color: var(--jc); }
 .join-type__short { font-size: 0.85rem; color: var(--text-muted); }
 .venn { width: 100%; max-width: 220px; height: auto; overflow: visible; }
 .venn__fill { fill: color-mix(in srgb, var(--jc) 30%, transparent); }
@@ -32,30 +47,32 @@
 .venn__in { font: 600 9.5px var(--font-sans); fill: rgb(var(--sand-rgb) / 0.85); }
 .venn__name { font: 600 11px var(--font-mono); fill: var(--text-muted); }
 .join-type[aria-checked='true'] .venn__fill { fill: color-mix(in srgb, var(--jc) 60%, transparent); }
-.join-type[aria-checked='true'] .venn__ring { stroke: var(--jc); }
+.join-type[aria-checked='true'] .venn__ring { stroke: var(--jc-ink); }
+.join-type[aria-checked='true'] .venn__fill { fill: color-mix(in srgb, var(--jc) 60%, transparent); }
 .join-type[aria-checked='true'] .venn__in { fill: #fff; }
 .join-type[aria-checked='true'] .venn__name { fill: var(--text); }
 
 /* Explicación ordenada: qué hace (izquierda) y paso a paso con la cuenta (derecha) */
 .join-story { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 18px 32px; padding: 22px 24px; margin-bottom: 16px; }
-.join-story__title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--jc); margin-bottom: 8px; }
+.join-story__title { font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: var(--jc); margin-bottom: 8px; }
 .join-story__what p { margin: 0; font-size: 1rem; }
-.join-story__sub { font: 600 0.78rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 10px; }
+.join-story__sub { font: 400 1.2rem var(--font-hand); color: var(--text-muted); margin-bottom: 10px; }
 .join-steps { margin: 0 0 14px; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
 .join-steps li { counter-increment: s; display: grid; grid-template-columns: 24px 1fr; gap: 10px; font-size: 0.94rem; color: var(--text-muted); }
 .join-steps li::before {
   content: counter(s); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
-  font: 700 0.72rem var(--font-mono); color: var(--forest-900); background: var(--sand-100);
+  font: 700 0.72rem var(--font-mono); color: var(--on-navy); background: var(--navy);
 }
+:root[data-tone='dark'] .join-steps li::before { color: var(--navy); background: var(--butter); }
 .join-steps b { color: var(--text); }
 .join-story code { color: var(--jc); font-size: 0.9em; }
 .t-kept { color: var(--jc); font-weight: 600; }
 .t-drop { color: var(--rose); font-weight: 600; }
 .eqline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.eq { padding: 5px 10px; border-radius: 4px; font: 700 0.82rem var(--font-mono); }
+.eq { padding: 5px 12px; border-radius: 999px; font: 700 0.82rem var(--font-mono); }
 .eq--match { color: var(--text); background: color-mix(in srgb, var(--jc) 25%, transparent); box-shadow: inset 0 0 0 1px var(--jc); }
 .eq--kept { color: var(--jc); background: color-mix(in srgb, var(--jc) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jc) 60%, transparent); }
-.eq--total { color: var(--forest-900); background: var(--sand-100); }
+.eq--total { color: var(--navy); background: var(--butter); }
 .eq__op { font: 700 1rem var(--font-mono); color: var(--text-muted); }
 
 /* Leyenda: cada muestra imita cómo se ve la fila en la tabla, no solo un color */
@@ -65,7 +82,7 @@
 .join-legend li { display: inline-flex; align-items: center; gap: 8px; }
 .lg { display: inline-grid; place-items: center; min-width: 34px; height: 20px; padding: 0 5px; border-radius: 3px; font: 600 0.65rem var(--font-mono); }
 .lg--match { position: relative; width: 34px; }
-.lg--match::before { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; background: var(--jc); box-shadow: 0 0 6px var(--jc); }
+.lg--match::before { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; background: var(--jc); }
 .lg--match i, .lg--match::after { position: absolute; top: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--jc); }
 .lg--match i { left: 0; }
 .lg--match::after { content: ''; right: 0; }
@@ -80,7 +97,8 @@
 .join-table .data-table { table-layout: fixed; }
 .join-table .data-table th, .join-table .data-table td { overflow: hidden; text-overflow: ellipsis; }
 .join-side__name { font-size: 0.95rem; margin-bottom: 8px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
-.join-side__name code { color: var(--sand-100); }
+.join-side__name code { color: var(--on-navy); background: var(--navy); padding: 2px 10px; border-radius: 999px; }
+:root[data-tone='dark'] .join-side__name code { color: #fff; background: rgb(255 255 255 / 0.1); }
 .join-table { max-height: none; overflow: visible; }
 .join-table .data-table td.is-label { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 .join-table tbody tr { cursor: pointer; transition: opacity 0.35s, background 0.35s, box-shadow 0.35s; }

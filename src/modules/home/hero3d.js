@@ -13,17 +13,17 @@ import {
 } from 'three';
 
 const TONES = {
-  keyword: { color: '#ff2e93', glow: 'rgba(255,46,147,0.9)', font: 'Anton', size: 64 },
-  column: { color: '#f4f1ea', glow: 'rgba(244,241,234,0.35)', font: '"Permanent Marker"', size: 54 },
-  value: { color: '#b8b8c2', glow: 'rgba(184,184,194,0.3)', font: '"JetBrains Mono Variable"', size: 48 },
-  null: { color: '#f5b942', glow: 'rgba(245,185,66,0.6)', font: 'Anton', size: 56 },
+  keyword: { color: '#f5d77f', glow: 'rgba(245,215,127,0.7)', font: '"JetBrains Mono Variable"', weight: '600', size: 58 },
+  column: { color: '#eef3f8', glow: 'rgba(238,243,248,0.3)', font: '"Fraunces Variable"', weight: 'italic 500', size: 58 },
+  value: { color: '#9cc3dc', glow: 'rgba(156,195,220,0.35)', font: '"Patrick Hand"', size: 54 },
+  null: { color: '#ff9a85', glow: 'rgba(255,154,133,0.55)', font: '"JetBrains Mono Variable"', weight: '600', size: 52 },
 };
 const FONT_FAMILY = '"JetBrains Mono Variable", ui-monospace, monospace';
 
 /** Pinta una palabra en un canvas y devuelve la textura y su proporción ancho/alto. */
 function makeWordTexture(text, kind) {
   const tone = TONES[kind] ?? TONES.column;
-  const font = `${tone.size}px ${tone.font}, ${FONT_FAMILY}`;
+  const font = `${tone.weight ?? ''} ${tone.size}px ${tone.font}, ${FONT_FAMILY}`.trim();
   const c = document.createElement('canvas');
   const g = c.getContext('2d');
   g.font = font;
@@ -108,7 +108,7 @@ export function createHero3D(canvas, { reducedMotion = false, small = false, wor
   const linePts = [];
   for (let i = 0; i <= 220; i++) linePts.push(curve(i / 220));
   const lineGeo = new BufferGeometry().setFromPoints(linePts);
-  const lineMat = new LineBasicMaterial({ color: new Color('#ff2e93'), transparent: true, opacity: 0.32, blending: AdditiveBlending });
+  const lineMat = new LineBasicMaterial({ color: new Color('#9cc3dc'), transparent: true, opacity: 0.32, blending: AdditiveBlending });
   ribbon.add(new Line(lineGeo, lineMat));
 
   // Partículas
