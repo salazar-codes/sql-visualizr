@@ -1,127 +1,179 @@
 /*
- * Paleta "pintura en la calle": concreto oscuro, tiza blanca y spray fucsia,
- * con acentos de lata de spray (ácido, cian, naranja) para estados didácticos.
- * Los nombres de variables son semánticos (--neon = acento principal), así que
- * cambiar el tema es tocar solo este archivo.
+ * Sistema visual "cuaderno de estudio".
+ * Toma ideas de las capturas de inspiración (carpeta inspo/):
+ *   - Planner con stickers: azul pálido, azul marino, mantequilla y crema; notas escritas a mano.
+ *   - Dashboard de cursos: menú lateral, tarjetas marinas con garabatos y barras de progreso.
+ *   - Lectura: títulos con serifa grandes y mucho aire.
+ *   - Cursos en vidrio: tarjeta héroe grande, píldoras y paneles translúcidos (tema oscuro).
+ *   - Roadmap: un camino grueso con degradado que une los pasos.
+ *
+ * Los nombres de variables son semánticos y se conservan de la versión anterior
+ * (--neon = acento principal, --forest-* = fondos, --sand-* = tinta), así los módulos
+ * no necesitan saber qué tema está activo: cambiar el tema es tocar solo este archivo.
  */
 :root {
   color-scheme: dark;
 
-  /* colores de spray que usa JS (cláusulas, grupos); cada tema tiene su versión legible */
-  --sp-fuchsia: #ff2e93; --sp-chalk: #f4f1ea; --sp-acid: #f5b942; --sp-cyan: #5ccfc0; --sp-violet: #a78bfa;
-  --sp-orange: #ff6b5e; --sp-bubblegum: #ff9ccc; --sp-lime: #9bd98f; --sp-concrete: #8d8d95;
+  /* colores que usa JS (cláusulas, grupos); cada tema tiene su versión legible */
+  --sp-fuchsia: #8ec5ff; --sp-chalk: #e6edf5; --sp-acid: #f4cf6a; --sp-cyan: #5fdcb4; --sp-violet: #b69cff;
+  --sp-orange: #ff8a7a; --sp-bubblegum: #f6a6c9; --sp-lime: #a6dd8c; --sp-concrete: #8d99ab;
 
-  /* concreto */
-  --forest-950: #050506;
-  --forest-900: #0c0c0e;
-  --forest-800: #141416;
-  --forest-700: #1c1c1f;
-  --forest-600: #26262a;
-  --forest-500: #34343a;
-  --ink-rgb: 10 10 12;
-  --wall-rgb: 38 38 43;
+  /* fondos (de más oscuro a más claro) */
+  --forest-950: #070d18;
+  --forest-900: #0c1526;
+  --forest-800: #121e34;
+  --forest-700: #18263f;
+  --forest-600: #22324f;
+  --forest-500: #2f4163;
+  --ink-rgb: 17 28 48;      /* fondo de paneles */
+  --wall-rgb: 30 44 70;     /* cabeceras de tabla, barras */
 
-  /* tiza */
-  --sand-100: #f4f1ea;
-  --sand-200: #d6d1c7;
-  --sand-rgb: 244 241 234;
+  /* tinta */
+  --sand-100: #eef3f8;
+  --sand-200: #b9c7d8;
+  --sand-rgb: 238 243 248;
 
-  /* spray */
-  --neon: #ff2e93;          /* fucsia: acento principal, "pasa", "coincide" */
-  --neon-rgb: 255 46 147;
-  /* acentos de la misma familia cálida que el fucsia: dorado, coral, menta y lavanda */
-  --amber: #f5b942;         /* dorado: llaves primarias, "se conserva con NULL" */
-  --amber-rgb: 245 185 66;
-  --rose: #ff6b5e;          /* coral: "se descarta", errores */
-  --rose-rgb: 255 107 94;
-  --sky: #b9b9c4;           /* números */
-  --cyan: #5ccfc0;
-  --violet: #a78bfa;
+  /* acentos */
+  --neon: #8f7ff5;          /* lila: acento principal, "pasa", "coincide" */
+  --neon-rgb: 143 127 245;
+  --amber: #f4cf6a;         /* mantequilla: llaves primarias, "se conserva con NULL" */
+  --amber-rgb: 244 207 106;
+  --rose: #ff8a7a;          /* coral: "se descarta", errores */
+  --rose-rgb: 255 138 122;
+  --sky: #9cc3dc;           /* números */
+  --cyan: #5fdcb4;          /* menta */
+  --violet: #8ec5ff;        /* celeste */
   --dataset-accent: var(--amber);
 
-  --bg: var(--forest-900);
-  --text: #efece5;
-  --text-muted: rgb(var(--sand-rgb) / 0.78);
-  --text-faint: rgb(var(--sand-rgb) / 0.55);
-  --line: rgb(var(--sand-rgb) / 0.11);
-  --line-strong: rgb(var(--sand-rgb) / 0.22);
+  /* paleta del cuaderno (decorativa) */
+  --navy: #16294a;
+  --navy-2: #1f3a63;
+  --butter: #f3d27a;
+  --pale: #c9dde8;
+  --cream: #efe6d3;
+  --mint: #8fdcc2;
+  --lilac: #c4b5f5;
+  --on-navy: #f4f7fb;
 
-  --font-sans: 'Archivo Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
-  --font-marker: 'Permanent Marker', 'Comic Sans MS', cursive;
+  --bg: #0a1220;
+  --stage: #0f192b;                    /* la "hoja" donde viven las vistas */
+  --stage-line: rgb(255 255 255 / 0.07);
+  --side: #0f192b;
+  --surface: rgb(255 255 255 / 0.045);
+  --surface-2: rgb(255 255 255 / 0.06);
+  --text: #eef3f8;
+  --text-muted: rgb(var(--sand-rgb) / 0.74);
+  --text-faint: rgb(var(--sand-rgb) / 0.5);
+  --line: rgb(var(--sand-rgb) / 0.1);
+  --line-strong: rgb(var(--sand-rgb) / 0.2);
+  --dots: rgb(255 255 255 / 0.08);
+
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive;
+  --font-marker: var(--font-hand);
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --radius-sm: 8px;
-  --radius: 14px;
-  --radius-lg: 22px;
-  --shadow: 0 18px 50px -14px rgb(0 0 0 / 0.7);
-  --glow-neon: 0 0 14px rgb(var(--neon-rgb) / 0.55), 0 0 36px rgb(var(--neon-rgb) / 0.25);
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+  --shadow: 0 20px 50px -24px rgb(0 0 0 / 0.75);
+  --shadow-sm: 0 6px 18px -10px rgb(0 0 0 / 0.6);
+  --glow-neon: 0 0 0 4px rgb(var(--neon-rgb) / 0.22);
 
-  /* texturas (SVG en línea: no hay imágenes que descargar) */
-  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --concrete: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
-  /* trazo de brocha: se usa como máscara para resaltar (como un menú pintado en la pared) */
-  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='.08 .6' numOctaves='2' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='7'/%3E%3C/filter%3E%3Cpath filter='url(%23r)' d='M6 10 C40 5 90 7 150 4 L194 7 C197 14 198 26 193 33 L140 35 C100 38 40 34 8 36 C3 28 2 18 6 10Z'/%3E%3C/svg%3E");
+  /* hoja punteada, como la página "dot" del planner */
+  --dotgrid: radial-gradient(circle, var(--dots) 1.1px, transparent 1.5px) 0 0 / 22px 22px;
 
   /* constantes que NO cambian con el tema */
-  --on-accent: #0c0c0e;     /* texto sobre fondos de acento (fucsia, ácido, cian…) */
-  --paper-ink: #0c0c0e;     /* tinta de la sección clara del inicio */
-  --paper: #ecebe6;
+  --on-accent: #12203a;     /* texto sobre fondos de acento claros (mantequilla, menta…) */
+  --paper-ink: #16294a;
+  --paper: #fbf8f1;
   --chalk-hover: #ffffff;
-  --vignette: rgb(0 0 0 / 0.6);
+  --vignette: transparent;
 
-  --topbar-h: 66px;
+  --topbar-h: 68px;
+  --sidebar-w: 252px;
+  --frame: 14px;            /* margen del marco alrededor de la hoja */
   --bottomnav-h: 0px;
-  --page-max: 1180px;
-  --gutter: clamp(16px, 4vw, 40px);
+  --page-max: 1160px;
+  --gutter: clamp(16px, 3.6vw, 44px);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ---------- Tema claro ----------------------------------------------------
- * Los pares «tiza sobre concreto» se invierten: --sand-* pasa a ser tinta oscura y
- * --forest-* pasa a ser el fondo crema. Así los componentes no necesitan saber del tema.
+/* ---------- Tema claro: el planner ------------------------------------------
+ * Hoja blanca sobre azul pálido, tinta marina y stickers en mantequilla.
+ * Los pares tinta/fondo se invierten: --sand-* pasa a ser tinta y --forest-* fondo.
  */
-:root[data-theme='claro'] {
+:root[data-tone='light'] {
   color-scheme: light;
-  --neon: #d61c78;  --neon-rgb: 214 28 120;
-  --amber: #9a6700; --amber-rgb: 154 103 0;
-  --rose: #c9443a;  --rose-rgb: 201 68 58;
-  --sky: #55555f;
-  --cyan: #13807a;
-  --violet: #6d4fd6;
-  --shadow: 0 18px 40px -18px rgb(60 50 20 / 0.35);
-  --glow-neon: 0 0 10px rgb(var(--neon-rgb) / 0.3);
-  --chalk-hover: #2b2a2f;
-  --vignette: transparent;
-}
-:root[data-theme='claro'] {
-  /* en fondo claro los sprays se oscurecen para que se lean como texto y como línea */
-  --sp-fuchsia: #c2306f; --sp-chalk: #55534a; --sp-acid: #9a6700; --sp-cyan: #13807a; --sp-violet: #6d4fd6;
-  --sp-orange: #c9443a; --sp-bubblegum: #a8407a; --sp-lime: #3f7f3a; --sp-concrete: #6b6b73;
-}
-:root[data-theme='claro'] {
-  /* Claro: hoja amarillenta, como los temas cálidos de los editores (tipo Solarized Light):
-     fondo crema, tinta café oscuro y acentos apagados. */
-  --forest-950: #fdf6e3; --forest-900: #f3e9cc; --forest-800: #eadcb7; --forest-700: #e0d0a3; --forest-600: #d1bd8a; --forest-500: #b9a26b;
-  --ink-rgb: 253 246 227; --wall-rgb: 238 226 190;
-  --sand-100: #3b3323; --sand-200: #5c523b; --sand-rgb: 59 51 35;
-  --text: #3b3323;
-  --text-muted: rgb(var(--sand-rgb) / 0.82);
-  --text-faint: rgb(var(--sand-rgb) / 0.62);
-  --neon: #b52a6a; --neon-rgb: 181 42 106;
-  --amber: #8a5f00; --amber-rgb: 138 95 0;
-  --rose: #b63e32; --rose-rgb: 182 62 50;
-  --cyan: #1d7a70;
-  --violet: #5f4fb8;
-  --sky: #5c6f78;
-  --paper: #fdf6e3;
+  --sp-fuchsia: #2c5d8a; --sp-chalk: #55657d; --sp-acid: #9a6a00; --sp-cyan: #1d8466; --sp-violet: #6a54c9;
+  --sp-orange: #c4553e; --sp-bubblegum: #b2487c; --sp-lime: #4c8a3a; --sp-concrete: #6b7686;
+
+  --forest-950: #ffffff; --forest-900: #ffffff; --forest-800: #f4f7fa; --forest-700: #e9eff4; --forest-600: #dce6ee; --forest-500: #c3d3df;
+  --ink-rgb: 255 255 255; --wall-rgb: 242 246 250;
+  --sand-100: #16294a; --sand-200: #3e5373; --sand-rgb: 22 41 74;
+
+  --neon: #2c5d8a; --neon-rgb: 44 93 138;
+  --amber: #9a6a00; --amber-rgb: 154 106 0;
+  --rose: #c4553e; --rose-rgb: 196 85 62;
+  --sky: #4f7188;
+  --cyan: #1d8466;
+  --violet: #6a54c9;
+
+  --bg: #d4e3eb;
+  --stage: #ffffff;
+  --stage-line: rgb(22 41 74 / 0.06);
+  --side: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f3f7fa;
+  --text: #16294a;
+  --text-muted: rgb(var(--sand-rgb) / 0.74);
+  --text-faint: rgb(var(--sand-rgb) / 0.52);
+  --line: rgb(var(--sand-rgb) / 0.1);
+  --line-strong: rgb(var(--sand-rgb) / 0.2);
+  --dots: rgb(22 41 74 / 0.14);
+
+  --shadow: 0 22px 44px -28px rgb(22 41 74 / 0.45);
+  --shadow-sm: 0 6px 16px -10px rgb(22 41 74 / 0.35);
+  --glow-neon: 0 0 0 4px rgb(var(--neon-rgb) / 0.16);
+  --chalk-hover: #0f1f3a;
 }
 
+/* ---------- Tema papel: el intermedio ---------------------------------------
+ * Hoja crema sobre papel kraft, con la misma tinta marina del claro pero menos brillo:
+ * descansa la vista como el oscuro y se lee como el claro. Hereda todo del tono claro. */
+:root[data-theme='papel'] {
+  --forest-950: #fbf6ea; --forest-900: #fbf6ea; --forest-800: #f1e9d8; --forest-700: #e8dec9; --forest-600: #ddd0b6; --forest-500: #c9b994;
+  --ink-rgb: 251 246 234; --wall-rgb: 240 231 212;
+  --sand-100: #1d2a44; --sand-200: #4a4e5e; --sand-rgb: 36 42 64;
+  --bg: #ddd2bc;
+  --stage: #f7f1e3;
+  --side: #f7f1e3;
+  --stage-line: rgb(90 70 40 / 0.1);
+  --surface: #fdf9f0;
+  --surface-2: #efe6d3;
+  --text: #1d2a44;
+  --line: rgb(90 70 40 / 0.13);
+  --line-strong: rgb(90 70 40 / 0.24);
+  --dots: rgb(90 70 40 / 0.16);
+  --neon: #2f5f86; --neon-rgb: 47 95 134;
+  --amber: #8f6100; --amber-rgb: 143 97 0;
+  --rose: #b8503a; --rose-rgb: 184 80 58;
+  --cyan: #2b7a5f;
+  --violet: #6a4fb5;
+  --shadow: 0 22px 44px -28px rgb(80 60 30 / 0.45);
+  --shadow-sm: 0 6px 16px -10px rgb(80 60 30 / 0.35);
+  --paper: #fffaf0;
+}
+
+@media (max-width: 1020px) {
+  :root { --frame: 0px; }
+}
 @media (max-width: 720px) {
   :root {
-    --topbar-h: 58px;
+    --topbar-h: 60px;
     --bottomnav-h: calc(64px + env(safe-area-inset-bottom));
   }
 }

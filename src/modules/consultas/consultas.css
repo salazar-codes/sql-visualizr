@@ -8,18 +8,20 @@
 .stepper { display: flex; flex-wrap: wrap; gap: 6px; }
 .stepper__step {
   display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line);
-  background: transparent; color: var(--text-faint); font: 600 0.75rem var(--font-mono);
+  padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text-muted); font: 650 0.75rem var(--font-mono);
   transition: all 0.3s var(--ease-out);
 }
-.stepper__step span { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 0.65rem; background: rgb(var(--sand-rgb) / 0.08); }
-.stepper__step.is-done { color: var(--text-muted); }
+.stepper__step span { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: 0.66rem; background: rgb(var(--sand-rgb) / 0.1); color: var(--text); }
+.stepper__step.is-done { color: var(--text); }
 .stepper__step.is-done span { background: color-mix(in srgb, var(--c) 30%, transparent); color: var(--text); }
 .stepper__step.is-current {
-  color: var(--on-accent); background: var(--c); border-color: var(--c);
-  box-shadow: 0 0 18px -2px var(--c);
+  /* el paso actual: píldora del color de la cláusula con texto que siempre contrasta */
+  color: var(--step-ink, var(--navy)); background: var(--c); border-color: var(--c);
+  box-shadow: 0 6px 14px -8px var(--c);
 }
-.stepper__step.is-current span { background: rgb(0 0 0 / 0.15); }
+.stepper__step.is-current span { background: rgb(255 255 255 / 0.25); color: inherit; }
+:root[data-tone='light'] .stepper__step.is-current { --step-ink: #fff; }
 .stage__caption { margin: 0; min-height: 3.2em; color: var(--text-muted); font-size: 0.95rem; }
 .stage__caption b { color: var(--text); }
 .stage__caption code { color: var(--neon); }
@@ -30,6 +32,9 @@
 .stage__progress i { display: block; height: 100%; width: var(--p, 0%); background: var(--neon); transition: width 0.5s var(--ease-out); }
 .stage__count { justify-self: center; font: 600 0.78rem var(--font-mono); color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
 .stage__buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.stage__buttons .btn { gap: 0; }
+.stage__buttons .btn .icon { margin: 0 8px; }
+.stage__buttons .btn > span.hide-sm { margin-right: 0.3em; }
 .stage__buttons .btn[disabled] { opacity: 0.35; pointer-events: none; }
 @media (max-width: 720px) {
   .hide-sm { display: none; }

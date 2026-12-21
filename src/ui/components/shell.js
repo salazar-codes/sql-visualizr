@@ -9,7 +9,6 @@ import { html, escapeHtml } from '../dom.js';
 import { icon } from '../icons.js';
 import { createDatasetPicker } from './datasetPicker.js';
 import { createPopover, closeAllPopovers } from './popover.js';
-import { splatSvg } from '../effects/spray.js';
 import { t, getLocale, LOCALES } from '../../i18n/index.js';
 
 export const REPO_URL = 'https://github.com/salazar-codes/sql-visualizr';
@@ -24,15 +23,13 @@ export function createShell({ root, modules, datasets, store, theme, onLocale })
 
   const shell = html(`
     <div class="shell">
-      <div class="backdrop" aria-hidden="true">
-        <div class="backdrop__wall"></div>
-        ${splatSvg({ seed: 11, size: 520, className: 'backdrop__splat backdrop__splat--a', drips: 5 })}
-        ${splatSvg({ seed: 29, size: 380, color: '#f4f1ea', className: 'backdrop__splat backdrop__splat--b', drips: 2, droplets: 25 })}
-        <div class="backdrop__grain"></div>
+      <div class="backdrop" aria-hidden="true"></div>
+      <aside class="sidebar" aria-label="${t('common.nav.sections')}"></aside>
+      <div class="stage">
+        <header class="topbar"></header>
+        <main id="main" class="outlet" tabindex="-1"></main>
+        <footer class="site-footer"></footer>
       </div>
-      <header class="topbar glass-bar"></header>
-      <main id="main" class="outlet" tabindex="-1"></main>
-      <footer class="site-footer"></footer>
       <nav class="bottomnav glass-bar"></nav>
     </div>`);
   root.replaceChildren(shell);
@@ -74,6 +71,34 @@ export function createShell({ root, modules, datasets, store, theme, onLocale })
       </div>
     </div>`;
 
+  // Menú lateral (escritorio): todo a la vista, agrupado como las pestañas de un cuaderno
+  const sideLink = (m) =>
+    `<a class="sidenav__link" href="#${m.route}" data-route="${m.route}"><span class="sidenav__icon">${icon(m.icon, { size: 18 })}</span><span>${escapeHtml(m.navLabel)}</span></a>`;
+  const divider = (txt) => `<p class="sidenav__divider"><span>${txt}</span></p>`;
+  const sideGroup = (g) => {
+    const list = inGroup(g);
+    const levels = LEVELS.filter((lv) => list.some((m) => m.level === lv));
+    const head = (txt, lv = '') => `<p class="sidenav__title${lv ? ` sidenav__title--${lv}` : ''}">${txt}</p>`;
+    if (!levels.length) return `<div class="sidenav__section">${divider(t(`common.nav.${g}`))}<div class="sidenav__group">${list.map(sideLink).join('')}</div></div>`;
+    const rest = list.filter((m) => !m.level);
+    // la ruta (por niveles) va entre dos separadores; lo demás de «Aprender» queda en «Repasar»
+    return `<div class="sidenav__section sidenav__section--route">${divider(t('common.nav.route'))}
+      ${levels.map((lv) => `<div class="sidenav__group">
+        ${head(`${t(`common.levels.${lv}`)}${lv === 'advanced' ? ` <small>· ${t('common.nav.optional')}</small>` : ''}`, lv)}
+        ${list.filter((m) => m.level === lv).map(sideLink).join('')}
+      </div>`).join('')}</div>`
+      + (rest.length ? `<div class="sidenav__section">${divider(t('common.nav.review'))}<div class="sidenav__group">${rest.map(sideLink).join('')}</div></div>` : '');
+  };
+  const sidenav = () => `
+    <div class="sidenav__group">${loose.filter((m) => m.route === '/').map(sideLink).join('')}</div>
+    ${GROUPS.filter((g) => inGroup(g).length).map(sideGroup).join('')}
+    <div class="sidenav__section"><span class="sidenav__rule" aria-hidden="true"></span><div class="sidenav__group">${loose.filter((m) => m.route !== '/').map(sideLink).join('')}</div></div>`;
+  // mensaje de ánimo al pie del menú: cambia cada día
+  const note = () => {
+    const notes = t('common.nav.sidebarNotes');
+    return Array.isArray(notes) ? notes[Math.floor(Date.now() / 864e5) % notes.length] : '';
+  };
+
   const nav = (cls) => [
     ...loose.filter((m) => m.route === '/').map((m) => link(m, cls)),
     ...GROUPS.filter((g) => inGroup(g).length).map((g) => group(g, cls)),
@@ -85,12 +110,22 @@ export function createShell({ root, modules, datasets, store, theme, onLocale })
     disposers = [];
     const other = LOCALES.find((l) => l.id !== getLocale());
 
-    $('.topbar').innerHTML = `
+    const brand = `
       <a class="brand" href="#/" aria-label="SQLV">
         <span class="brand__logo">${icon('logo', { size: 22 })}</span>
         <span class="brand__name"><span>SQL<b>V</b></span><small>visualizr</small></span>
-      </a>
-      <nav class="topnav" aria-label="${t('common.nav.sections')}">${nav('topnav__link')}</nav>
+      </a>`;
+    $('.sidebar').innerHTML = `
+      ${brand}
+      <nav class="sidenav">${sidenav()}</nav>
+      <div class="sidebar__note">
+        <span class="sidebar__sticker">${icon('spark', { size: 18 })}</span>
+        <p>${escapeHtml(note())}</p>
+      </div>`;
+
+    $('.topbar').innerHTML = `
+      ${brand}
+      <p class="topbar__crumb" aria-live="polite"></p>
       <div class="topbar__dataset"></div>
       <div class="topbar__tools">
         <button type="button" class="icon-btn icon-btn--text" data-lang title="${t('common.nav.switchLang')}" aria-label="${t('common.nav.switchLang')}">${icon('globe', { size: 16 })}<span>${other.short}</span></button>
@@ -129,6 +164,7 @@ export function createShell({ root, modules, datasets, store, theme, onLocale })
     $('[data-theme-toggle]').addEventListener('click', () => theme.next());
     paintTheme();
     markActive();
+    paintCrumb();
   }
 
   function paintTheme() {
@@ -138,6 +174,16 @@ export function createShell({ root, modules, datasets, store, theme, onLocale })
     btn.innerHTML = `${icon(theme.get().icon, { size: 18 })}<span class="icon-btn__label">${label}</span>`;
     btn.setAttribute('aria-label', t('common.nav.theme', { label }));
     btn.title = t('common.nav.themeTitle', { label });
+  }
+
+  let lastMod = null;
+  function paintCrumb(mod = lastMod) {
+    lastMod = mod;
+    const crumb = $('.topbar__crumb');
+    if (!crumb || !mod) return;
+    if (mod.route === '/') { crumb.innerHTML = `<b>${t('common.nav.home')}</b>`; return; }
+    const where = mod.level ? t(`common.levels.${mod.level}`) : mod.group ? t(`common.nav.${mod.group}`) : '';
+    crumb.innerHTML = `${where ? `<span>${escapeHtml(where)}</span>${icon('chevron', { size: 14 })}` : ''}<b>${escapeHtml(mod.navLabel ?? mod.title)}</b>`;
   }
 
   function markActive() {
@@ -163,6 +209,7 @@ export function createShell({ root, modules, datasets, store, theme, onLocale })
       closeAllPopovers();
       markActive();
       shell.dataset.route = mod.id;
+      paintCrumb(mod);
     },
   };
 }

@@ -2,35 +2,38 @@
 .retos__layout > * { min-width: 0; }
 .retos__list { position: sticky; top: calc(var(--topbar-h) + 16px); }
 .retos__list ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.retos__progress { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font: italic 400 1.3rem var(--font-display); }
-.retos__progress i { flex: 1; height: 8px; border-radius: 2px; background: rgb(var(--sand-rgb) / 0.1); position: relative; overflow: hidden; }
-.retos__progress i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--neon); box-shadow: var(--glow-neon); transition: width 0.6s var(--ease-out); }
+.retos__progress { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font: 400 1.4rem var(--font-hand); }
+.retos__progress i { flex: 1; height: 8px; border-radius: 99px; background: rgb(var(--sand-rgb) / 0.1); position: relative; overflow: hidden; }
+.retos__progress i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: var(--p); background: linear-gradient(90deg, var(--cyan), var(--neon)); border-radius: 99px; transition: width 0.6s var(--ease-out); }
 .reto-item {
   width: 100%; display: grid; grid-template-columns: 26px 1fr; gap: 2px 10px; align-items: center; text-align: left;
-  padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: rgb(var(--ink-rgb) / 0.6); cursor: pointer;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); cursor: pointer;
   transition: border-color 0.2s, transform 0.25s var(--ease-out);
 }
 .reto-item:hover { border-color: var(--line-strong); transform: translateX(3px); }
-.reto-item__n { grid-row: span 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 700 0.75rem var(--font-mono); background: rgb(var(--sand-rgb) / 0.08); }
+.reto-item__n { grid-row: span 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 700 0.75rem var(--font-mono); background: var(--surface-2); }
 .reto-item__title { font-weight: 700; font-size: 0.92rem; }
 .reto-item__concept { font: 500 0.7rem var(--font-mono); color: var(--text-faint); }
-.reto-item.is-current { border-color: var(--neon); box-shadow: inset 3px 0 0 var(--neon); }
-.reto-item.is-done .reto-item__n { background: var(--neon); color: #fff; }
+.reto-item.is-current { border-color: transparent; background: color-mix(in srgb, var(--butter) 30%, var(--stage)); }
+.reto-item.is-current .reto-item__n { color: var(--navy); background: var(--butter); }
+.reto-item.is-done .reto-item__n { background: var(--cyan); color: #fff; }
 
 .retos__main { display: grid; gap: 16px; min-width: 0; }
 .reto { padding: clamp(18px, 3vw, 28px); transition: box-shadow 0.4s; }
-.reto.is-solved { box-shadow: inset 0 0 0 2px var(--neon), var(--glow-neon); }
+.reto.is-solved { box-shadow: inset 0 0 0 2px var(--cyan), var(--shadow-sm); }
 .reto__meta { display: flex; gap: 6px; margin-bottom: 10px; }
 .reto__meta .tag { margin: 0; }
-.tag--concept { color: var(--cyan); background: rgb(61 232 255 / 0.1); }
+.tag--concept { color: var(--cyan); background: color-mix(in srgb, var(--mint) 25%, transparent); }
 .reto__title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 8px; }
 .reto__prompt { font-size: 1.1rem; }
-.reto__label { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; font: italic 400 1.05rem var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.reto__label { display: flex; align-items: center; gap: 8px; margin: 18px 0 10px; font: 400 1.3rem var(--font-hand); color: var(--text-muted); }
 .reto__actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.feedback { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 14px 16px; border-radius: 6px; border: 1px solid var(--line); }
+.feedback { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); }
 .feedback .code-inline { flex-basis: 100%; }
-.feedback__tag { font: 400 1.1rem var(--font-marker); }
-.feedback--good { border-color: var(--neon); background: rgb(var(--neon-rgb) / 0.12); animation: pop 0.5s var(--ease-spring); }
+.feedback__tag { font: 400 1.25rem var(--font-hand); }
+.feedback__sticker { --size: 96px; flex: none; font-size: 1.05rem; animation: stickerIn 0.6s var(--ease-spring); }
+@keyframes stickerIn { from { transform: rotate(-60deg) scale(0.2); opacity: 0; } }
+.feedback--good { border-color: color-mix(in srgb, var(--cyan) 50%, transparent); background: color-mix(in srgb, var(--mint) 18%, transparent); animation: pop 0.5s var(--ease-spring); }
 .feedback--good .feedback__tag { color: var(--neon); }
 .feedback--bad { border-color: rgb(var(--rose-rgb) / 0.6); background: rgb(var(--rose-rgb) / 0.08); }
 .feedback--hint { border-color: rgb(var(--amber-rgb) / 0.5); background: rgb(var(--amber-rgb) / 0.06); }
@@ -49,3 +52,4 @@
 .reto__work > * { min-width: 0; }
 @media (max-width: 1100px) { .reto__work { grid-template-columns: 1fr; } }
 .reto__expected .table-wrap { max-height: 340px; }
+:root[data-tone='dark'] .reto-item.is-current { background: rgb(var(--neon-rgb) / 0.16); border-color: rgb(var(--neon-rgb) / 0.4); }

@@ -5,7 +5,7 @@
 .ring__track { fill: none; stroke: rgb(var(--sand-rgb) / 0.1); stroke-width: 12; }
 .ring__bar { fill: none; stroke: var(--neon); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1s var(--ease-out); filter: drop-shadow(0 0 8px rgb(var(--neon-rgb) / 0.5)); }
 .ring__label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
-.ring__label b { font: italic 400 2.8rem/1 var(--font-display); }
+.ring__label b { font: 600 2.8rem/1 var(--font-display); }
 .ring__label span { font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted); }
 .prog-next { padding: 22px; display: grid; align-content: center; justify-items: start; gap: 8px; }
 .prog-next h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.2rem; }
@@ -14,7 +14,7 @@
 .prog-areas { list-style: none; margin: 0 0 36px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .prog-area { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 16px; text-decoration: none; color: var(--text); }
 .prog-area:hover { border-color: rgb(var(--neon-rgb) / 0.5); }
-.prog-area__name { display: flex; align-items: center; gap: 6px; font: italic 400 1.05rem var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+.prog-area__name { display: flex; align-items: center; gap: 6px; font: 600 1.05rem var(--font-display); letter-spacing: -0.01em; }
 .prog-area__name .icon { color: var(--cyan); }
 .prog-area__count { font: 600 0.78rem var(--font-mono); color: var(--text-muted); }
 .bar { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: rgb(var(--sand-rgb) / 0.1); overflow: hidden; }
@@ -26,7 +26,7 @@
 .badge.is-earned { opacity: 1; border-color: rgb(var(--neon-rgb) / 0.45); }
 .badge__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: rgb(var(--sand-rgb) / 0.08); color: var(--text-faint); }
 .badge.is-earned .badge__icon { background: var(--neon); color: #fff; box-shadow: 0 0 22px -4px rgb(var(--neon-rgb) / 0.8); }
-.badge b { font: italic 400 1.05rem var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; }
+.badge b { font: 600 1.05rem var(--font-display); letter-spacing: -0.01em; }
 .badge small { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
 .badge__state { font: 600 0.66rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-faint); }
 .badge.is-earned .badge__state { color: var(--neon); }
